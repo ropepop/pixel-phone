@@ -15,43 +15,8 @@ Usage: $(basename "$0") [options]
 **Long options found in source**
 
 - `--help`
-
-### `scripts/android/package_runtime_bundle.sh`
-
-**Usage snippets**
-
-```text
-Usage: $(basename "$0") [options]
-```
-
-**Long options found in source**
-
-- `--dropbear-artifact-dir`
-- `--help`
-- `--manifest-version`
-- `--out-dir`
-- `--print-inputs`
-- `--rootfs-tarball`
-- `--site-notifier-bundle`
-- `--tailscale-bundle`
-- `--train-bot-bundle`
-
-### `scripts/android/pixel_redeploy.sh`
-
-**Usage snippets**
-
-```text
-Usage: $(basename "$0") [options]
-```
-
-**Long options found in source**
-
-- `--destructive-e2e`
-- `--device`
-- `--help`
-- `--mode`
-- `--scope`
-- `--skip-build`
+- `--print-provenance`
+- `--profile`
 
 ### `scripts/android/deploy_orchestrator_apk.sh`
 
@@ -67,30 +32,202 @@ Usage: $(basename "$0") [options]
 - `--action`
 - `--admin-password-file`
 - `--component`
+- `--component-release-dir`
 - `--config-file`
 - `--ddns-token-file`
 - `--device`
+- `--dry-run`
 - `--es`
+- `--ez`
 - `--help`
+- `--install-apk`
+- `--ipinfo-lite-token-file`
+- `--profile`
+- `--remote-healthcheck`
+- `--remote-healthcheck-debug`
 - `--runtime-bundle-dir`
+- `--satiksme-bot-env-file`
+- `--scope`
 - `--site-notifier-env-file`
 - `--skip-build`
+- `--sqlite`
+- `--ssh-host`
 - `--ssh-password-hash-file`
+- `--ssh-port`
 - `--ssh-public-key`
+- `--subscription-bot-env-file`
 - `--train-bot-env-file`
+- `--transport`
+- `--vpn-auth-key-file`
+
+### `scripts/android/package_component_release.sh`
+
+**Usage snippets**
+
+```text
+Usage: $(basename "$0") --component NAME --artifact FILE [--artifact-id ID] [--file-name NAME] [--release-id VALUE] [--out-dir DIR] [--full]
+```
+
+**Long options found in source**
+
+- `--action`
+- `--artifact`
+- `--artifact-id`
+- `--component`
+- `--component-release-dir`
+- `--fast`
+- `--file-name`
+- `--full`
+- `--help`
+- `--out-dir`
+- `--reflink`
+- `--release-id`
+- `--strict`
+- `--timings-file`
+
+### `scripts/android/package_dns_component_release.sh`
+
+**Usage snippets**
+
+```text
+Usage: $(basename "$0") [options]
+```
+
+**Long options found in source**
+
+- `--action`
+- `--component`
+- `--component-release-dir`
+- `--fast`
+- `--full`
+- `--help`
+- `--out-dir`
+- `--reflink`
+- `--release-id`
+- `--reuse-rootfs-sha256`
+- `--reuse-rootfs-size`
+- `--rootfs-tarball`
+- `--strict`
+- `--timings-file`
+
+### `scripts/android/package_runtime_bundle.sh`
+
+Fast packaging should only resolve artifacts that the caller selected.  The
+
+**Usage snippets**
+
+```text
+Usage: $(basename "$0") [options]
+```
+
+**Long options found in source**
+
+- `--action`
+- `--dropbear-artifact-dir`
+- `--fast`
+- `--full`
+- `--help`
+- `--include-workloads`
+- `--manifest-version`
+- `--out-dir`
+- `--platform-only`
+- `--print-inputs`
+- `--reflink`
+- `--rootfs-tarball`
+- `--runtime-bundle-dir`
+- `--satiksme-bot-bundle`
+- `--site-notifier-bundle`
+- `--strict`
+- `--subscription-bot-bundle`
+- `--tailscale-bundle`
+- `--timings-file`
+- `--train-bot-bundle`
+
+### `scripts/android/pixel_redeploy.sh`
+
+**Usage snippets**
+
+```text
+Usage: $(basename "$0") [options]
+```
+
+**Long options found in source**
+
+- `--acme-token-file`
+- `--action`
+- `--admin-password-file`
+- `--changed-paths-file`
+- `--component`
+- `--component-release-dir`
+- `--config-file`
+- `--ddns-token-file`
+- `--destructive-e2e`
+- `--device`
+- `--full`
+- `--help`
+- `--install-apk`
+- `--ipinfo-lite-token-file`
+- `--manifest-version`
+- `--max-time`
+- `--mirror-root`
+- `--mode`
+- `--out-dir`
+- `--package-only`
+- `--platform-only`
+- `--profile`
+- `--release-id`
+- `--remote-healthcheck`
+- `--remote-healthcheck-debug`
+- `--remote-root`
+- `--rootfs-tarball`
+- `--runtime-bundle-dir`
+- `--satiksme-bot-bundle`
+- `--satiksme-bot-env-file`
+- `--scope`
+- `--site-notifier-bundle`
+- `--site-notifier-env-file`
+- `--skip-build`
+- `--ssh-host`
+- `--ssh-password-hash-file`
+- `--ssh-port`
+- `--ssh-public-key`
+- `--subscription-bot-bundle`
+- `--subscription-bot-env-file`
+- `--train-bot-bundle`
+- `--train-bot-env-file`
+- `--transport`
+- `--validate-only`
 - `--vpn-auth-key-file`
 
 ### `scripts/android/release_runtime_artifacts.sh`
 
 **Usage snippets**
 
+_No `Usage:` lines detected in source._
+
+**Long options found in source**
+
+- `--action`
+- `--runtime-bundle-dir`
+
+### `scripts/android/runtime_asset_freshness.sh`
+
+**Usage snippets**
+
 ```text
-No options (deprecated script that exits with migration guidance)
+Usage: runtime_asset_freshness.sh [options]
 ```
 
 **Long options found in source**
 
-- _(none detected)_
+- `--device`
+- `--help`
+- `--print-specs`
+- `--scope`
+- `--ssh-host`
+- `--ssh-port`
+- `--timings-file`
+- `--transport`
 
 ### `scripts/android/sign_runtime_manifest.sh`
 
@@ -106,8 +243,26 @@ Usage: $(basename "$0") --manifest FILE --private-key-pem FILE [--out FILE]
 - `--manifest`
 - `--out`
 - `--private-key-pem`
+- `--timings-file`
 
 ## Operations Scripts (scripts/ops)
+
+### `scripts/ops/adguardhome_migration_snapshot.sh`
+
+**Usage snippets**
+
+```text
+Usage: adguardhome_migration_snapshot.sh [options]
+```
+
+**Long options found in source**
+
+- `--adb-serial`
+- `--arg`
+- `--doh-url`
+- `--help`
+- `--output-dir`
+- `--slurpfile`
 
 ### `scripts/ops/build_dropbear_android_prebuilt.sh`
 
@@ -159,7 +314,7 @@ Usage: $(basename "$0") [options]
 
 ### `scripts/ops/check_no_termux_dependency.sh`
 
-Keep this check focused on deprecated deployment entrypoints and stale path
+Keep this check focused on active repository sources. Archived evidence and
 
 **Usage snippets**
 
@@ -169,6 +324,22 @@ _No `Usage:` lines detected in source._
 
 - `--color`
 - `--glob`
+
+### `scripts/ops/doh-identity-control.sh`
+
+**Usage snippets**
+
+```text
+Usage: doh-identity-control.sh [--adb-serial SERIAL] -- <identityctl args>
+```
+
+**Long options found in source**
+
+- `--adb-serial`
+- `--help`
+- `--id`
+- `--json`
+- `--window`
 
 ### `scripts/ops/enforce_remote_admin_contract.sh`
 
@@ -185,6 +356,7 @@ Usage: enforce_remote_admin_contract.sh [options]
 - `--help`
 - `--no-restart`
 - `--password-file`
+- `--username`
 
 ### `scripts/ops/hard-cutover-orchestrator-owners.sh`
 
@@ -215,10 +387,26 @@ Usage: $(basename "$0") [options]
 - `--arg`
 - `--argjson`
 - `--baseline-json`
+- `--dot-port`
 - `--help`
 - `--host`
+- `--https-port`
 - `--output-dir`
 - `--timeout`
+
+### `scripts/ops/purge-legacy-ssh-runtime.sh`
+
+**Usage snippets**
+
+```text
+Usage: $(basename "$0") [options]
+```
+
+**Long options found in source**
+
+- `--adb-serial`
+- `--help`
+- `--no-restart-local`
 
 ### `scripts/ops/restart-stability-report.sh`
 
@@ -247,20 +435,6 @@ Usage: $(basename "$0") [options]
 - `--train-loop-log-file`
 - `--window-minutes`
 
-### `scripts/ops/purge-legacy-ssh-runtime.sh`
-
-**Usage snippets**
-
-```text
-Usage: $(basename "$0") [options]
-```
-
-**Long options found in source**
-
-- `--adb-serial`
-- `--help`
-- `--no-restart-local`
-
 ### `scripts/ops/service-availability-report.sh`
 
 **Usage snippets**
@@ -273,18 +447,21 @@ Usage: service-availability-report.sh [options]
 
 - `--adb-connect`
 - `--adb-serial`
+- `--arg`
 - `--benchmark-requests`
 - `--config-file`
 - `--dns-domain`
 - `--doh-endpoint-mode`
 - `--doh-token`
 - `--doh-url`
+- `--dot-port`
 - `--expect-lan-client-ip`
 - `--expect-router-lan-ip`
 - `--expect-router-public-ip`
 - `--fqdn`
 - `--help`
 - `--host`
+- `--https-port`
 - `--include-internal-querylog`
 - `--internal-probe-domains`
 - `--internal-querylog-clients`
@@ -292,11 +469,15 @@ Usage: service-availability-report.sh [options]
 - `--lan-gateway-ip`
 - `--max-lan-gateway-share-pct`
 - `--max-router-lan-doh-count`
+- `--max-time`
 - `--querylog-json-file`
 - `--querylog-limit`
 - `--require-lan-visible`
 - `--require-remote`
+- `--rooted-pixel-checks`
+- `--skip-network-checks`
 - `--skip-root-checks`
+- `--ssh-port`
 - `--timeout`
 
 ### `scripts/ops/ssh-performance-report.sh`
@@ -354,6 +535,7 @@ Usage: $(basename "$0") [options]
 **Long options found in source**
 
 - `--adb-serial`
+- `--comment`
 - `--dport`
 - `--duration-sec`
 - `--help`
@@ -362,8 +544,6 @@ Usage: $(basename "$0") [options]
 ## Documentation Scripts (scripts/docs)
 
 ### `scripts/docs/check_stale_references.sh`
-
-Keep this focused on stale pre-orchestrator path conventions.
 
 **Usage snippets**
 
@@ -394,3 +574,4 @@ _No `Usage:` lines detected in source._
 **Long options found in source**
 
 - _(none detected)_
+
