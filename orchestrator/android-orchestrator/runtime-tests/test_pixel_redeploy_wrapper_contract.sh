@@ -1193,7 +1193,7 @@ chmod +x "${DNS_ORCHESTRATOR_FIXTURE}/scripts/android/deploy_orchestrator_apk.sh
 cat > "${DNS_ORCHESTRATOR_FIXTURE}/configs/orchestrator-config-v1.production.json" <<'EOF_DNS_CONFIG'
 {
   "remote": {
-    "hostname": "dns.jolkins.id.lv",
+    "hostname": "service.example.invalid",
     "dohPathToken": "tok"
   }
 }

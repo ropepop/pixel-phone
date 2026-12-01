@@ -10,7 +10,7 @@ function argValue(name, fallback = '') {
   return process.argv[index + 1];
 }
 
-const url = argValue('--url', `https://ticket.jolkins.id.lv/?v=control-${Date.now()}`);
+const url = argValue('--url', `https://service.example.invalid/?v=control-${Date.now()}`);
 const outDir = argValue('--out-dir', '/tmp/ticket-control-code-cdp');
 const digits = String(argValue('--digits', process.env.CONTROL_CODE_DIGITS || '')).replace(/\D/g, '');
 const timeoutMs = Number(argValue('--timeout-ms', '90000'));

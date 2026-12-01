@@ -302,17 +302,6 @@ fn parse(payload: &str) -> Result<Value, String> {
  "policyRevision":policy,"switchExpiresAt":expiry,"flow":flow,"refreshActivationAttemptId":activation_attempt,"refreshActivationRevision":activation_revision}),
     )
 }
-fn select_card(o: &Value, target: &str, anchors: &Value) -> Value {
-    let anchor = match target {
-        "SHOW_RECENT_ACTIVATED" => text(anchors, "recentActivatedAnchor"),
-        "RETURN_TO_LATEST_UNACTIVATED" => text(anchors, "latestUnactivatedAnchor"),
-        _ => "",
-    };
-    if blank(anchor) {
-        return Value::Null;
-    }
-    unique_card(o, |c| text(c, "anchor") == anchor)
-}
 fn unique_card(o: &Value, predicate: impl Fn(&Value) -> bool) -> Value {
     let Some(cards) = o["cards"].as_array() else {
         return Value::Null;
@@ -357,12 +346,9 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
                 t,
                 "OPEN_LATEST_UNACTIVATED"
                     | "OPEN_LATEST_AND_REGISTER"
-                    | "RETURN_TO_LATEST_UNACTIVATED"
                     | "REDETECT_LATEST"
             ) {
                 a["card"]["registrationBounds"].clone()
-            } else if t == "SHOW_RECENT_ACTIVATED" {
-                a["card"]["activatedDetailBounds"].clone()
             } else {
                 Value::Null
             }
@@ -373,8 +359,6 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
                     t,
                     "OPEN_LATEST_UNACTIVATED"
                         | "OPEN_LATEST_AND_REGISTER"
-                        | "SHOW_RECENT_ACTIVATED"
-                        | "RETURN_TO_LATEST_UNACTIVATED"
                         | "REDETECT_LATEST"
                 )
             {
@@ -390,21 +374,10 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
                 Value::Null
             }
         }
-        "card" => select_card(o, t, &a["anchors"]),
         "latest_card" => unique_card(o, |c| {
             c["latest"] == true && !c["registrationBounds"].is_null()
         }),
         "activated_card" => unique_card(o, |c| !c["activatedDetailBounds"].is_null()),
-        "recent_card" => {
-            let card = select_card(o, "SHOW_RECENT_ACTIVATED", &a["anchors"]);
-            if !card.is_null() && !card["activatedDetailBounds"].is_null() {
-                card
-            } else if text(&a["anchors"], "recentActivatedAnchor").starts_with("d_") {
-                unique_card(o, |c| !c["activatedDetailBounds"].is_null())
-            } else {
-                Value::Null
-            }
-        }
         "redetect_tab" => {
             if text(o, "state") != "TICKET_LIST"
                 || o["cards"]
@@ -451,8 +424,6 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
         }
         "result_view" => json!(if text(&a, "state") == "UNACTIVATED_DETAIL" {
             "LATEST_UNACTIVATED"
-        } else if t == "SHOW_RECENT_ACTIVATED" && text(&a, "state") == "ACTIVATED_DETAIL" {
-            "RECENT_ACTIVATED"
         } else if text(&a, "state") == "ACTIVATED_DETAIL" {
             "ACTIVATED_CURRENT"
         } else {
@@ -507,14 +478,6 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
                 Value::Null
             }
         }
-        "proven_anchor" => {
-            let anchor = text(&a["proof"], "ticketAnchor");
-            json!(if blank(anchor) {
-                text(o, "currentAnchor")
-            } else {
-                anchor
-            })
-        }
         "proof_gate" => {
             let p = &a["proof"];
             let expected = text(r, "expectedInteractionRevision");
@@ -562,16 +525,6 @@ pub(crate) fn decide(operation: &str, payload: &str) -> Result<Value, String> {
                 } else {
                     text(&o, "detailCardAnchor")
                 });
-            }
-            o
-        }
-        "after_recent" => {
-            let mut o = o.clone();
-            if !text(&a, "recent").starts_with("d_")
-                && !blank(text(&a, "anchor"))
-                && matches!(text(&o, "state"), "UNACTIVATED_DETAIL" | "ACTIVATED_DETAIL")
-            {
-                o["currentAnchor"] = a["anchor"].clone();
             }
             o
         }

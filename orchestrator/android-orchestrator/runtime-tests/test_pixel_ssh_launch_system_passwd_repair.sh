@@ -22,7 +22,7 @@ mkdir -p \
   "${ssh_root}/bin" \
   "${ssh_root}/conf" \
   "${ssh_root}/etc/dropbear" \
-  "${ssh_root}/home/root/.ssh" \
+  "${ssh_root}/path/to/local/.ssh" \
   "${ssh_root}/run" \
   "${ssh_root}/logs"
 

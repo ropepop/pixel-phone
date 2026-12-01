@@ -23,7 +23,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "${FAKE_BIN_DIR}" "${BASE_DIR}/bin" "${BASE_DIR}/conf" "${BASE_DIR}/run" "${BASE_DIR}/logs" "${BASE_DIR}/etc/dropbear" "${BASE_DIR}/home/root/.ssh" "${TEMPLATE_DIR}"
+mkdir -p "${FAKE_BIN_DIR}" "${BASE_DIR}/bin" "${BASE_DIR}/conf" "${BASE_DIR}/run" "${BASE_DIR}/logs" "${BASE_DIR}/etc/dropbear" "${BASE_DIR}/path/to/local/.ssh" "${TEMPLATE_DIR}"
 
 cat > "${BASE_DIR}/conf/dropbear.env" <<'EOF_ENV'
 SSH_PORT=2222

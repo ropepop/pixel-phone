@@ -25,13 +25,13 @@ Querylog reporting default:
 - `deploy_orchestrator_apk.sh` prints advisory stale-runtime hash warnings and a post-action identity endpoint status summary when remote bring-up is expected.
 
 Remote endpoint contract:
-- `https://dns.jolkins.id.lv/` returns a redirect to the native AdGuard UI (`302` in the current rollout).
-- `https://dns.jolkins.id.lv/pixel-stack/identity/inject.js` returns `200`.
-- `https://dns.jolkins.id.lv/<token>/dns-query` is the only public DoH route. Empty or invalid requests are expected to return a reachable non-route-miss response (`400` in the current rollout).
+- `https://service.example.invalid/` returns a redirect to the native AdGuard UI (`302` in the current rollout).
+- `https://service.example.invalid/pixel-stack/identity/inject.js` returns `200`.
+- `https://service.example.invalid/<token>/dns-query` is the only public DoH route. Empty or invalid requests are expected to return a reachable non-route-miss response (`400` in the current rollout).
 - Bare `/dns-query` returns `404` when tokenized DoH mode is enabled.
-- Public DoT stays on `853`, but in managed identity mode nginx only forwards randomized managed labels under `*.dns.jolkins.id.lv`. The current production label length is `20`, and the base hostname `dns.jolkins.id.lv` is rejected on `853`.
+- Public DoT stays on `853`, but in managed identity mode nginx only forwards randomized managed labels under `*.service.example.invalid`. The current production label length is `20`, and the base hostname `service.example.invalid` is rejected on `853`.
 - AdGuardHome’s own DoT listener stays internal on `8853` when nginx fronts public `853`.
-- Train Bot ingress is out of scope for this module. `dns.jolkins.id.lv` must not proxy `/pixel-stack/train`, and Train Bot public web/tunnel ownership lives under `https://train-bot.jolkins.id.lv`.
+- Train Bot ingress is out of scope for this module. `service.example.invalid` must not proxy `/pixel-stack/train`, and Train Bot public web/tunnel ownership lives under `https://service.example.invalid`.
 
 ## Evidence
 

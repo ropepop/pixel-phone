@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 # shellcheck source=../../../tools/pixel/transport.sh
 source "${REPO_ROOT}/tools/pixel/transport.sh"
 
-HOST="${SSH_PERF_HOST:-192.168.31.25}"
+HOST="${SSH_PERF_HOST:-192.0.2.61}"
 PORT="${SSH_PERF_PORT:-2222}"
 USER="${SSH_PERF_USER:-root}"
 ADB_SERIAL="${SSH_PERF_ADB_SERIAL:-}"

@@ -70,7 +70,7 @@ the executable before its callers, and freshness checks cover both. Asset
 installation stages beside the destination and renames the completed file;
 it never truncates a running executable. Source and installed acceptance are
 recorded separately in the
-[active-owner inventory](../../ops/reports/2026-09-30-pixel-native-boundary-inventory.md).
+active-owner inventory.
 
 `pixel-management-health.sh` is also an exec adapter to that same standalone
 binary. Its `management_health` owner reads platform facts, resolves network
@@ -224,7 +224,7 @@ These boundaries are architectural constraints:
 - Do not weaken notification lockdown, secure-window handling, input safety, or tunnel access controls without updating the relevant architecture and runbook.
 - Do not treat public and Pixel-local ticket surfaces as the same deploy target.
 - Do not clear browser profiles, cookies, or stored auth state unless explicitly requested.
-- Runtime cleanup must remain allowlisted and protected-path driven. Its existing shell path launches the standalone Android executable from the existing `pixel-health` package. Rust owns target admission, retention, rotation and rollback; Android retains protected active/rollback generations, scheduling, mutation locking, root execution/timeouts and reports. It must not delete active runtime artifacts, chroots, current releases, state, run, conf, ssh, vpn, `/data/app`, or Termux repo roots. See [native cleanup proof](../../ops/reports/2026-09-30-pixel-runtime-cleanup-rust-migration.md).
+- Runtime cleanup must remain allowlisted and protected-path driven. Its existing shell path launches the standalone Android executable from the existing `pixel-health` package. Rust owns target admission, retention, rotation and rollback; Android retains protected active/rollback generations, scheduling, mutation locking, root execution/timeouts and reports. It must not delete active runtime artifacts, chroots, current releases, state, run, conf, ssh, vpn, `/data/app`, or Termux repo roots. See native cleanup proof.
 - Frequent maintenance runs immediately when the supervisor starts and hourly thereafter. If the runtime mutation lock is occupied, it records the deferral and retries once after 60 seconds. It rotates root-command history above 32 MiB with overflow-safe DB/WAL/SHM accounting and root re-verification, removes action receipts older than 24 hours, and enforces one-MiB allowlisted log and 32-MiB aggregate limits. Cleanup never changes root authorization.
 - Ticket hierarchy XML is transient only: known filenames are swept at Ticket startup and deleted on success, failure, timeout, or cancellation.
 - When touch brightness is enabled, it is the sole owner of physical panel brightness, physical-touch timing, and power-button wake rebound. Ticket brightness guards and other screen guards must park instead of writing the panel.
@@ -267,7 +267,7 @@ Future agents should append short notes here only when a change affects the whol
 - 2026-07-22: Ticket lifecycle lock ownership checks are bounded to one second and fail safely for unreadable live owners. The unattended monitor reports only stuck Ticket helper/start-stop counts plus the oldest age and degrades with `pixel_ticket_lifecycle_stuck` after 60 seconds; an exact long-lived command reader remains detectable after reparenting to init, and process arguments are never persisted.
 - 2026-07-13: DNS and its old public-remote alias are retired on this Pixel. Normal bootstrap excludes DNS archives. When no DNS process exists, cleanup also removes the two known top-level AdGuard runtime/service-loop logs instead of retaining them as managed logs. Deployment artifacts use a verified content-addressed store with active-plus-one-rollback manifest protection; hourly root-history and bounded-log guards prevent the measured residue from returning.
 - 2026-07-20: The ChatGPT phone worker, its Spacetime queue client, package query, clipboard bridge, local HTTP tombstone, and runtime-env generation were retired from new orchestrator builds. Ticket direct Spacetime handling and the protected Rīgas Satiksme automation paths remain unchanged; removing any already-deployed phone files is a separate deployment operation.
-- 2026-07-13: The staged cleanup moved all six live non-DNS packages into the shared hash store, then removed only reverified action receipts, retired DNS/Pi-hole history, duplicate archives, app staging, excess root-command history, and oversized managed logs. Filesystem usage fell by 6.15 GB while root, SSH, VPN, management, Ticket, and active package references remained available. See [Pixel Orchestrator Polish And Cleanup](../../ops/reports/2026-07-13-pixel-orchestrator-polish-and-cleanup.md).
+- 2026-07-13: The staged cleanup moved all six live non-DNS packages into the shared hash store, then removed only reverified action receipts, retired DNS/Pi-hole history, duplicate archives, app staging, excess root-command history, and oversized managed logs. Filesystem usage fell by 6.15 GB while root, SSH, VPN, management, Ticket, and active package references remained available. See Pixel Orchestrator Polish And Cleanup.
 
 - 2026-09-30: The existing native library also owns the RAM telemetry queue's
   validation, eviction/admission, expiry, in-flight exclusion, due-event ordering,

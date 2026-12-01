@@ -5,7 +5,7 @@
 - Runtime owner in orchestrator: `satiksme_bot`
 - Release root: `/data/local/pixel-stack/apps/satiksme-bot/releases`
 - Active release pointer: `/data/local/pixel-stack/apps/satiksme-bot/current`
-- Production web host: `https://satiksme-bot.jolkins.id.lv`
+- Production web host: `https://service.example.invalid`
 - Tunnel credentials source: `/data/local/pixel-stack/conf/apps/satiksme-bot-cloudflared.json`
 - Tunnel runtime state: `/data/local/pixel-stack/apps/satiksme-bot/run/satiksme-bot-cloudflared.pid`, `/data/local/pixel-stack/apps/satiksme-bot/logs/satiksme-bot-cloudflared.log`, `/data/local/pixel-stack/apps/satiksme-bot/state/satiksme-web-tunnel/satiksme-bot-cloudflared.yml`
 - Primary runtime data: `/data/local/pixel-stack/apps/satiksme-bot/satiksme_bot.db`, `/data/local/pixel-stack/apps/satiksme-bot/data/catalog/generated/catalog.json`

@@ -45,8 +45,6 @@ class TicketVisualTerminalOwnershipTest {
     assertEquals("same_card", activated.currentAnchor)
     val anchors = TicketVisualSwitchAnchors(recentActivatedAnchor = activated.currentAnchor)
     val reopened = original.copy(probeId = 2, currentAnchor = "d_new_helper", captureGeneration = 2)
-    assertEquals(anchors.recentActivatedAnchor,
-      ticketVisualObservationAfterRecentActivatedSelection(reopened, "same_card", anchors.recentActivatedAnchor).currentAnchor)
     assertEquals(true, ticketVisualCheckpointMatchesActivatedAnchor(reopened, anchors))
     assertEquals(false, ticketVisualCheckpointMatchesActivatedAnchor(reopened.copy(detailCardAnchor = "other_card"), anchors))
     assertEquals(false, ticketVisualCheckpointMatchesActivatedAnchor(reopened.copy(state = TicketVisualPhoneState.UNACTIVATED_DETAIL), anchors))

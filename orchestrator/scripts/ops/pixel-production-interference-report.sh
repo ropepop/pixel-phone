@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 # shellcheck source=../../../tools/pixel/transport.sh
 source "${REPO_ROOT}/tools/pixel/transport.sh"
 
-HOST="${PIXEL_PROD_REPORT_HOST:-192.168.31.25}"
+HOST="${PIXEL_PROD_REPORT_HOST:-192.0.2.61}"
 ADB_SERIAL="${PIXEL_PROD_REPORT_ADB_SERIAL:-}"
 OUTPUT_DIR="${PIXEL_PROD_REPORT_OUTPUT_DIR:-output}"
 BASELINE_JSON=""

@@ -414,28 +414,28 @@ class OrchestratorFacadeCleanupTest {
             RELEASE	/data/local/pixel-stack/apps/subscription-bot/releases/subscription-previous
             """.trimIndent()
           )
-        script.contains("ls -1dt /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/site-notifier/*") ->
+        script.contains("ls -1dt /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/site-notifier/*") ->
           ok(
             script,
             """
-            /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/site-notifier/site-notifier-bundle-site-notifier-20260308T124938Z.tar
-            /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/site-notifier/site-notifier-bundle-site-notifier-20260308T124748Z.tar
+            /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/site-notifier/site-notifier-bundle-site-notifier-20260308T124938Z.tar
+            /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/site-notifier/site-notifier-bundle-site-notifier-20260308T124748Z.tar
             """.trimIndent()
           )
-        script.contains("ls -1dt /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/component-releases/*") ->
+        script.contains("ls -1dt /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/component-releases/*") ->
           ok(
             script,
             """
-            /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/component-releases/site_notifier-site-notifier-20260308T124938Z
-            /data/user/0/com.termux/files/home/telegram-train-app/workloads/site-notifications/.artifacts/component-releases/site_notifier-site-notifier-20260308T124748Z
+            /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/component-releases/site_notifier-site-notifier-20260308T124938Z
+            /data/user/0/com.termux/files/path/to/local/workloads/site-notifications/.artifacts/component-releases/site_notifier-site-notifier-20260308T124748Z
             """.trimIndent()
           )
-        script.contains("ls -1dt /data/user/0/com.termux/files/home/telegram-train-app/orchestrator/.artifacts/runtime-local/*") ->
+        script.contains("ls -1dt /data/user/0/com.termux/files/path/to/local/orchestrator/.artifacts/runtime-local/*") ->
           ok(
             script,
             """
-            /data/user/0/com.termux/files/home/telegram-train-app/orchestrator/.artifacts/runtime-local/local-20260308Tdns-hardening2
-            /data/user/0/com.termux/files/home/telegram-train-app/orchestrator/.artifacts/runtime-local/local-20260308Tdns-hardening
+            /data/user/0/com.termux/files/path/to/local/orchestrator/.artifacts/runtime-local/local-20260308Tdns-hardening2
+            /data/user/0/com.termux/files/path/to/local/orchestrator/.artifacts/runtime-local/local-20260308Tdns-hardening
             """.trimIndent()
           )
         script.contains("ls -1dt /data/user/0/com.termux/files/home/site-notifications-build*") ->

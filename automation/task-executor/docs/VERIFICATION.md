@@ -30,7 +30,7 @@ This guide helps you verify that the cron jobs are functioning correctly in the 
 
 | Secret Name               | Value                                                              |
 | ------------------------- | ------------------------------------------------------------------ |
-| `STALLED_RUNNER_BASE_URL` | `https://links.jolkins.id.lv`                                      |
+| `STALLED_RUNNER_BASE_URL` | `https://service.example.invalid`                                      |
 | `CRON_SECRET`             | `T3lnYVQ0U_XWhTw1DDQmoGNRWXs_i58g0VqMIT-TI4SLU5Ui_kKfiHWEgMh-UNpm` |
 
 **Expected Result:**
@@ -167,10 +167,10 @@ After 24 hours, check:
 
 **Solution**:
 
-1. Verify the CRON_SECRET in GitHub matches `.env.local`:
+1. Verify the CRON_SECRET in GitHub matches `.example-host`:
    ```bash
-   # Check your local .env.local
-   grep CRON_SECRET .env.local
+   # Check your local .example-host
+   grep CRON_SECRET .example-host
    ```
 2. Update GitHub secret if different
 3. Wait 1-2 minutes for changes to propagate
@@ -185,7 +185,7 @@ After 24 hours, check:
 1. Verify `STALLED_RUNNER_BASE_URL` is correct
 2. Test URL manually:
    ```bash
-   curl -I https://links.jolkins.id.lv
+   curl -I https://service.example.invalid
    ```
 3. Check deployment is running (Vercel, etc.)
 4. Verify DNS is resolving correctly

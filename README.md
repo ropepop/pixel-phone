@@ -29,13 +29,10 @@ No setup command was inferred from the sanitized project files.
 ## Project Map
 
 - `access/`: Public project file or directory included in the sanitized copy.
-- `archive/`: Public project file or directory included in the sanitized copy.
 - `automation/`: Automation jobs and supporting scripts.
 - `docs/`: Project documentation and reference material.
-- `host-mirror/`: Public project file or directory included in the sanitized copy.
 - `infra/`: Public project file or directory included in the sanitized copy.
 - `legacy/`: Public project file or directory included in the sanitized copy.
-- `observations/`: Public project file or directory included in the sanitized copy.
 - `ops/`: Public project file or directory included in the sanitized copy.
 - `orchestrator/`: Runtime orchestration and deployment support.
 

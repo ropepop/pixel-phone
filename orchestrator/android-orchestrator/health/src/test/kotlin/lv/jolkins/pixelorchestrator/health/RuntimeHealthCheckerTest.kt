@@ -203,7 +203,7 @@ class RuntimeHealthCheckerTest {
     assertEquals("true", snapshot.evidence["listeners_ok"])
     assertEquals("false", snapshot.evidence["train_bot_schedule_required"])
     assertEquals("true", snapshot.evidence["train_bot_schedule_fresh"])
-    assertEquals("100.64.0.10", snapshot.evidence["vpn_tailnet_ipv4"])
+    assertEquals("192.0.2.150", snapshot.evidence["vpn_tailnet_ipv4"])
     assertEquals("true", snapshot.evidence["management_enabled"])
     assertEquals("ok", snapshot.evidence["management_reason"])
     assertEquals("true", snapshot.evidence["management_auth_consistent"])
@@ -776,12 +776,12 @@ class RuntimeHealthCheckerTest {
           siteNotifierPid = "2234",
           siteNotifierHeartbeat = nowEpoch.toString(),
           vpnHealth = "1",
-          managementPublicIpv4Candidate = "10.0.0.5",
-          managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=10.10.0.2;adbd_ports=5555;public_ipv4=10.0.0.5",
+          managementPublicIpv4Candidate = "192.0.2.101",
+          managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=192.0.2.70;adbd_ports=5555;public_ipv4=192.0.2.101",
           managementWifiConnected = "0",
           managementWifiIpv4 = "",
           managementMobileIface = "rmnet_data0",
-          managementMobileIpv4 = "10.10.0.2",
+          managementMobileIpv4 = "192.0.2.70",
           managementActiveTransport = "cellular"
         ),
         stderr = ""
@@ -800,7 +800,7 @@ class RuntimeHealthCheckerTest {
       }
 
     assertEquals("62.205.193.194", snapshot.evidence["ddns_published_ipv4"])
-    assertEquals("10.0.0.5", snapshot.evidence["network_public_ipv4_candidate"])
+    assertEquals("192.0.2.101", snapshot.evidence["network_public_ipv4_candidate"])
     assertEquals("false", snapshot.evidence["direct_public_dns_consistent"])
     assertEquals("true", snapshot.evidence["direct_public_transitioning"])
     assertEquals("published_public_ipv4_lagging", snapshot.evidence["direct_public_transition_reason"])
@@ -940,7 +940,7 @@ class RuntimeHealthCheckerTest {
           satiksmeBotTunnelEnabled = "1",
           satiksmeBotTunnelSupervisorPid = "",
           satiksmeBotTunnelPid = "5555",
-          satiksmeBotTunnelPublicBaseUrl = "https://satiksme-bot.jolkins.id.lv",
+          satiksmeBotTunnelPublicBaseUrl = "https://service.example.invalid",
           satiksmeBotTunnelProbeAvailable = "1",
           satiksmeBotHeartbeat = nowEpoch.toString(),
           siteNotifierPid = "2234",
@@ -1521,7 +1521,7 @@ class RuntimeHealthCheckerTest {
           trainBotTunnelEnabled = "1",
           trainBotTunnelSupervisorPid = "4444",
           trainBotTunnelPid = "5555",
-          trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+          trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
           trainBotPublicRootCode = "200",
           trainBotPublicAppCode = "200",
           trainBotTunnelProbeAvailable = "1",
@@ -1556,7 +1556,7 @@ class RuntimeHealthCheckerTest {
           trainBotTunnelEnabled = "1",
           trainBotTunnelSupervisorPid = "4444",
           trainBotTunnelPid = "",
-          trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+          trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
           trainBotPublicRootCode = "200",
           trainBotPublicAppCode = "200",
           trainBotTunnelProbeAvailable = "1",
@@ -1589,7 +1589,7 @@ class RuntimeHealthCheckerTest {
           trainBotTunnelEnabled = "1",
           trainBotTunnelSupervisorPid = "4444",
           trainBotTunnelPid = "5555",
-          trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+          trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
           trainBotPublicRootCode = "530",
           trainBotPublicAppCode = "530",
           trainBotTunnelProbeAvailable = "1",
@@ -1623,7 +1623,7 @@ class RuntimeHealthCheckerTest {
           trainBotTunnelEnabled = "1",
           trainBotTunnelSupervisorPid = "",
           trainBotTunnelPid = "5555",
-          trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+          trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
           trainBotPublicRootCode = "200",
           trainBotPublicAppCode = "200",
           trainBotTunnelProbeAvailable = "1",
@@ -1674,7 +1674,7 @@ class RuntimeHealthCheckerTest {
     idU: String,
     listeners: String,
     ddnsEpoch: String,
-    ddnsLastIpv4: String = "100.64.0.10",
+    ddnsLastIpv4: String = "192.0.2.150",
     trainBotPid: String,
     trainBotTunnelEnabled: String = "0",
     trainBotTunnelSupervisorPid: String = "",
@@ -1708,7 +1708,7 @@ class RuntimeHealthCheckerTest {
     vpnEnabledEffective: String = "1",
     vpnTailscaledLive: String = "1",
     vpnTailscaledSock: String = "1",
-    vpnTailnetIpv4: String = "100.64.0.10",
+    vpnTailnetIpv4: String = "192.0.2.150",
     vpnGuardChainIpv4: String = "1",
     vpnGuardChainIpv6: String = "1",
     managementEnabled: String = vpnEnabledEffective,
@@ -1737,16 +1737,16 @@ class RuntimeHealthCheckerTest {
     managementWirelessDebugReason: String = "ok",
     managementWifiEnabled: String = "1",
     managementWifiConnected: String = "1",
-    managementWifiIpv4: String = "192.168.1.44",
+    managementWifiIpv4: String = "192.0.2.247",
     managementMobileIface: String = "",
     managementMobileIpv4: String = "",
     managementActiveTransport: String = "wifi",
     managementPublicIpv4Candidate: String = ddnsLastIpv4,
-    managementNetworkFingerprint: String = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=${ddnsLastIpv4}",
+    managementNetworkFingerprint: String = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=${ddnsLastIpv4}",
     remoteDohTokenizedCode: String = "404",
     remoteDohBareCode: String = "200",
     remoteIdentityInjectCode: String = "000",
-    remotePublicBaseUrl: String = "https://dns.jolkins.id.lv",
+    remotePublicBaseUrl: String = "https://service.example.invalid",
     remotePublicRootCode: String = "200",
     remotePublicProbeAvailable: String = "1",
     remotePublicDohTokenizedCode: String = "404",

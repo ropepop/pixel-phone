@@ -8,7 +8,7 @@ import os
 import sys
 
 
-script = pathlib.Path(__file__).resolve().parents[3] / "ops" / "tools" / "arbuzas" / "host-mirror.sh"
+script = pathlib.Path(__file__).resolve().parents[3] / "ops" / "tools" / "service.example.invalid" / "host-mirror.sh"
 if not script.exists():
     raise SystemExit(f"shared host mirror helper not found: {script}")
 

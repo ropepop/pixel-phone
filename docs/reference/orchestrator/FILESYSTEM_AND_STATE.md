@@ -64,7 +64,7 @@
 - `/data/local/pixel-stack/apps/train-bot` - train bot runtime root (`bin`, `env`, `logs`, `run`, `state`, `data/schedules`)
 - `/data/local/pixel-stack/apps/train-bot/run/train-bot-cloudflared.pid` - Train Bot-owned Cloudflare tunnel PID
 - `/data/local/pixel-stack/apps/train-bot/logs/train-bot-cloudflared.log` - Train Bot-owned Cloudflare tunnel log
-- `/data/local/pixel-stack/apps/train-bot/state/train-web-tunnel/train-bot-cloudflared.yml` - rendered Cloudflare tunnel config for `train-bot.jolkins.id.lv`
+- `/data/local/pixel-stack/apps/train-bot/state/train-web-tunnel/train-bot-cloudflared.yml` - rendered Cloudflare tunnel config for `service.example.invalid`
 - `/data/local/pixel-stack/apps/site-notifications` - notifier runtime root (`current`, `env`, `logs`, `run`, `state`, optional `.venv`)
 - `/data/local/pixel-stack/conf/apps/train-bot.env` - train bot source env file copied into runtime
 - `/data/local/pixel-stack/conf/apps/train-bot-cloudflared.json` - canonical Train Bot tunnel credentials source

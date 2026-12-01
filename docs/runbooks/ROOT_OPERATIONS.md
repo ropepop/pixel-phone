@@ -285,7 +285,7 @@ sequenceDiagram
   - Settings entry label: `DNS identities`
   - Identity store: `/etc/pixel-stack/remote-dns/doh-identities.json`
   - Usage ledger/cursor: `/etc/pixel-stack/remote-dns/state/doh-usage-events.jsonl`, `/etc/pixel-stack/remote-dns/state/doh-usage-cursor.json`
-  - DoT identity rollout: when `remote.dotIdentityEnabled=true`, each identity can also receive a randomized DoT hostname under `*.dns.jolkins.id.lv` using `remote.dotIdentityLabelLength` (currently `20` in production)
+  - DoT identity rollout: when `remote.dotIdentityEnabled=true`, each identity can also receive a randomized DoT hostname under `*.service.example.invalid` using `remote.dotIdentityLabelLength` (currently `20` in production)
 
 ### ssh
 - Entrypoint: `runtime/entrypoints/pixel-ssh-start.sh`, `pixel-ssh-stop.sh`
@@ -707,8 +707,8 @@ Rerunning it preserves a running ADB daemon and does not duplicate rules.
 `vpn.nativeWirelessDebugEnabled=false` avoids a second dynamic wireless-debug
 listener. Do not run `adb tcpip` or disable ADB authentication as recovery.
 
-Connect with `adb connect 100.76.50.43:5555`. For repository commands use
-`--transport ssh --ssh-host 100.76.50.43` with the trusted local SSH key. Key-based
+Connect with `adb connect 192.0.2.120:5555`. For repository commands use
+`--transport ssh --ssh-host 192.0.2.120` with the trusted local SSH key. Key-based
 access is verified before password login is disabled; keep authenticated ADB
 available while applying SSH configuration. Pull/audit the host mirror before
 editing configuration, then push and explicitly restart the SSH component when
@@ -784,7 +784,7 @@ adb shell su -c 'chroot /data/local/pixel-stack/chroots/adguardhome /usr/local/b
 Notes:
 - `create` defaults to no expiry unless `--expires-in` or `--expires-epoch` is provided.
 - Expired identities remain listed for audit but are excluded from active tokenized DoH routing.
-- When `remote.dotIdentityEnabled=true`, `create --json` also returns a randomized DoT label/hostname under `*.dns.jolkins.id.lv`.
+- When `remote.dotIdentityEnabled=true`, `create --json` also returns a randomized DoT label/hostname under `*.service.example.invalid`.
 
 Ops quality gates:
 

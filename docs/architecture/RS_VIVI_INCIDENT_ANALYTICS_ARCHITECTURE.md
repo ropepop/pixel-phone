@@ -6,7 +6,7 @@ This document is the stable architecture contract for the shared Pixel phone inc
 - `phone_broker`
 - Android `ticket_screen` / `TicketStreamService`
 - `ticket_phone_bridge`
-- public `ticket.jolkins.id.lv` ViVi stream
+- public `service.example.invalid` ViVi stream
 - Hermes watchdog/steward cron jobs
 
 It exists because aggregate health and synthetic smokes repeatedly hid real-user failures. A system can be green while a real Telegram user has a failed RS QR request, or while the phone returned from RS to the wrong ViVi screen and the public ticket page is effectively broken.
@@ -51,7 +51,7 @@ GET /api/v1/analytics
 
 For RS monthly-ticket jobs, analytics should preserve Pixel's phase-specific visual automation reasons. `phone_timeout` means the broker received no final phone outcome inside the deadline; it is not a substitute for Pixel reasons such as `rs_app_launch_failed`, `rs_app_foreground_failed`, `code_rejected_by_rs`, `rs_monthly_ticket_missing`, `rs_manual_code_field_missing`, `rs_monthly_ticket_stale_code`, `rs_app_attention_required`, `rs_monthly_ticket_unknown_state`, `rs_auth_blocked`, or `rs_monthly_ticket_image_capture_failed`. Batch RS work should also distinguish the user-visible result time from later ViVi cleanup time; non-critical cleanup may be delayed briefly so a rapidly arriving next RS job can continue in the warm RS app.
 
-Public ticket viewer presence and ticket leases are hard phone-priority signals. They keep broker ownership on `ticket` for their full active duration, pause queued RS jobs, and preempt running RS jobs without burning RS retry budget. While ticket priority is active, the phone should remain on ViVi/ticket work rather than RS. Current operational targets are public `ticket.jolkins.id.lv` live load in 5 seconds or less, RS final image or named final failure in 15 seconds or less on average, and no regression of stream delay beyond the existing public live-frame freshness threshold.
+Public ticket viewer presence and ticket leases are hard phone-priority signals. They keep broker ownership on `ticket` for their full active duration, pause queued RS jobs, and preempt running RS jobs without burning RS retry budget. While ticket priority is active, the phone should remain on ViVi/ticket work rather than RS. Current operational targets are public `service.example.invalid` live load in 5 seconds or less, RS final image or named final failure in 15 seconds or less on average, and no regression of stream delay beyond the existing public live-frame freshness threshold.
 
 Response shape:
 
@@ -133,7 +133,7 @@ Hourly steward runs must begin from user-impact data, not from synthetic smokes:
 7. Verify product semantics as separate close-out checks:
    - RS Telegram closure requires broker/bot delivery evidence plus Pixel root phase evidence proving the intended RS monthly-ticket/control PNG came from the RS app flow.
    - Public viewer closure requires `sessionState=live`, `streamActive=true`, `streamVerdict=live`, `ticketState.state=live`, `viviState.state=TICKET_DETAIL`, `visibleFrame.lastFrameAgoMillis<=1500`, active rooted H.264 capture, a connected public relay, an active relay video client, and `directStream.lastFrameAgoMillis<=1500`.
-   - Public `ticket.jolkins.id.lv` must be verified for ticket viewer changes with the authenticated Brave page and matching root-sourced Pixel/relay health. A browser screenshot without matching health is not closure; it is `public_ticket_split_brain`.
+   - Public `service.example.invalid` must be verified for ticket viewer changes with the authenticated Brave page and matching root-sourced Pixel/relay health. A browser screenshot without matching health is not closure; it is `public_ticket_split_brain`.
 8. Do not close an incident solely because a fake smoke passes after the user failure.
 
 If RS delivery passes but public viewer health fails, close or mitigate the RS delivery incident and open/continue the public viewer incident. If public viewer verification is unavailable, it may block public viewer close-out, but it must not turn a valid RS Telegram delivery into failure. If public visual proof passes while root/relay health fails, report `public_ticket_split_brain` instead of merging it into RS status.

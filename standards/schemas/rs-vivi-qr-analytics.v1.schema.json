@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ops.local/schemas/rs-vivi-qr-analytics.v1.schema.json",
+  "$id": "https://example-host/schemas/rs-vivi-qr-analytics.v1.schema.json",
   "title": "RS/ViVi QR Analytics Snapshot v1",
   "description": "Safe user-impact analytics for Rīgas Satiksme QR jobs sharing the Pixel/ViVi phone. Must not contain raw Telegram IDs, RS codes, job IDs, tokens, cookies, or session secrets.",
   "type": "object",

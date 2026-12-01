@@ -124,7 +124,7 @@ class SupervisorServiceDecisionTest {
     assertTrue(ensureBlock.contains("shouldSkipStableTicketEnsure(reason, current)"))
     assertTrue(ensureBlock.indexOf("shouldSkipStableTicketEnsure(reason, current)") < ensureBlock.indexOf("facade.startComponent(TICKET_SERVICE_COMPONENT)"))
     assertTrue(ensureBlock.contains("localServerReachable"))
-    assertTrue(ensureBlock.contains("public ingress is owned by kitty-gration"))
+    assertTrue(ensureBlock.contains("public ingress is owned by service.example.invalid"))
     assertTrue(!source.contains("probeTicketTunnelReadiness"))
   }
 

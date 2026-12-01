@@ -1518,7 +1518,7 @@ validate_dns_contract() {
     return 0
   fi
 
-  remote_host="$(dns_contract_config_value "remote.hostname" "dns.jolkins.id.lv")"
+  remote_host="$(dns_contract_config_value "remote.hostname" "service.example.invalid")"
   remote_https_port="$(dns_contract_config_value "remote.httpsPort" "443")"
   remote_token="$(dns_contract_config_value "remote.dohPathToken" "")"
   base_url="https://${remote_host}"

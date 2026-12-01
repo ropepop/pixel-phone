@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ADB_SERIAL="${ADB_SERIAL:-100.76.50.43:5555}"
+ADB_SERIAL="${ADB_SERIAL:-192.0.2.120:5555}"
 MANIFEST=""
 CATEGORY=""
 EVIDENCE_DIR=""

@@ -1871,6 +1871,16 @@ class TicketStreamService : Service() {
             reason = "ticket_action_v3_terminal_finalization_pending"
           ).commandResult()
         }
+        if (!request.target.executable) {
+          return (retainedTicketVisualTerminalSnapshot(retained, request, streamEpoch, frameSequence)
+            ?: TicketVisualActionSnapshot(
+              actionId = request.actionId, target = request.target.wireName,
+              status = if (retained.actionId.isBlank()) "failed" else "needs_attention",
+              phase = if (retained.actionId.isBlank()) "not_dispatched" else "needs_attention",
+              reason = "ticket_action_target_retired",
+              terminal = retained.actionId.isBlank()
+            )).commandResult()
+        }
         if (serviceLifecycleStopping || !secureCaptureStartupReady) {
           return recordTicketVisualActionOutcome(request, request.terminal(
             if (serviceLifecycleStopping) "ticket_action_v3_service_stopping"
@@ -2485,14 +2495,8 @@ class TicketStreamService : Service() {
       (retainedJournal.navigationToState == TICKET_ACTION_LIST_TO_TIME ||
         retainedJournal.navigationFromState == TicketVisualPhoneState.TICKETS_SINGLE_USE_EMPTY.wireName &&
         retainedJournal.navigationToState == TicketVisualPhoneState.TICKET_LIST.wireName)
-    val desiredState = if (request.target == TicketVisualActionTarget.SHOW_RECENT_ACTIVATED) {
-      TicketVisualPhoneState.ACTIVATED_DETAIL
-    } else {
-      TicketVisualPhoneState.UNACTIVATED_DETAIL
-    }
+    val desiredState = TicketVisualPhoneState.UNACTIVATED_DETAIL
     fun requiredAnchor(): String = when (request.target) {
-      TicketVisualActionTarget.SHOW_RECENT_ACTIVATED -> ticketVisualSwitchAnchors.recentActivatedAnchor
-      TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED -> ticketVisualSwitchAnchors.latestUnactivatedAnchor
       TicketVisualActionTarget.REGISTER_CURRENT -> ""
       else -> selectedAnchor
     }
@@ -2513,11 +2517,7 @@ class TicketStreamService : Service() {
           ) && journal.navigationAnchor.isNotBlank()
         ) {
           selectedDetailAnchor = observation.currentAnchor
-          observation = if (request.target == TicketVisualActionTarget.SHOW_RECENT_ACTIVATED) {
-            ticketVisualObservationAfterRecentActivatedSelection(
-              observation, journal.navigationAnchor, ticketVisualSwitchAnchors.recentActivatedAnchor
-            )
-          } else ticketVisualObservationAfterCardSelection(observation, journal.navigationAnchor)
+          observation = ticketVisualObservationAfterCardSelection(observation, journal.navigationAnchor)
         }
         if (!persistTicketVisualActionJournal(journal.copy(phase = "navigation_reconciled"))) {
           return request.terminal(
@@ -2564,15 +2564,13 @@ class TicketStreamService : Service() {
       val tapBounds = when (observation.state) {
         TicketVisualPhoneState.TICKET_LIST -> {
           val selectedCard = when (request.target) {
-            TicketVisualActionTarget.SHOW_RECENT_ACTIVATED ->
-              observation.activatedCardForRecentDetail(ticketVisualSwitchAnchors)
-            TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED ->
-              observation.cardFor(request.target, ticketVisualSwitchAnchors)
             TicketVisualActionTarget.OPEN_LATEST_UNACTIVATED,
             TicketVisualActionTarget.OPEN_LATEST_AND_REGISTER ->
               observation.latestRegistrationCard()
             TicketVisualActionTarget.REDETECT_LATEST -> observation.latestRegistrationCard()
             TicketVisualActionTarget.REGISTER_CURRENT,
+            TicketVisualActionTarget.SHOW_RECENT_ACTIVATED,
+            TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED,
             TicketVisualActionTarget.REFRESH_CURRENT_TICKET -> null
           }
           selectedAnchor = selectedCard?.anchor.orEmpty()
@@ -2674,15 +2672,8 @@ class TicketStreamService : Service() {
     if (exactRegistrationProof == null && observation.currentAnchor != expectedAnchor) {
       return request.terminal("ticket_action_selected_anchor_conflict", observation)
     }
-    val provenTicketAnchor = ticketVisualProvenTicketAnchor(observation, exactRegistrationProof)
-    if (observation.state == TicketVisualPhoneState.UNACTIVATED_DETAIL && provenTicketAnchor.isNotBlank()) {
-      updateTicketVisualSwitchAnchors(ticketVisualSwitchAnchors.copy(
-        latestUnactivatedAnchor = provenTicketAnchor
-      ))
-    }
     if (request.target == TicketVisualActionTarget.OPEN_LATEST_UNACTIVATED ||
       request.target == TicketVisualActionTarget.OPEN_LATEST_AND_REGISTER ||
-      request.target == TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED ||
       request.target == TicketVisualActionTarget.REDETECT_LATEST
     ) {
       if (selectedDetailAnchor.isBlank()) {
@@ -3611,8 +3602,7 @@ class TicketStreamService : Service() {
         Context.MODE_PRIVATE
       )
       ticketVisualSwitchAnchors = TicketVisualSwitchAnchors(
-        recentActivatedAnchor = preferences.getString("recent_activated_anchor", "").orEmpty(),
-        latestUnactivatedAnchor = preferences.getString("latest_unactivated_anchor", "").orEmpty()
+        recentActivatedAnchor = preferences.getString("recent_activated_anchor", "").orEmpty()
       )
       ticketVisualSwitchAnchorsLoaded = true
     }
@@ -3623,7 +3613,6 @@ class TicketStreamService : Service() {
     applicationContext.getSharedPreferences(TICKET_ACTION_V3_SWITCH_PREFERENCES, Context.MODE_PRIVATE)
       .edit()
       .putString("recent_activated_anchor", value.recentActivatedAnchor)
-      .putString("latest_unactivated_anchor", value.latestUnactivatedAnchor)
       .remove("recent_activated_at")
       .remove("latest_unactivated_at")
       .commit()

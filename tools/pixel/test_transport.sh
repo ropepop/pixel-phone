@@ -93,7 +93,7 @@ cat > "${FAKE_TAILSCALE}" <<'EOF'
 set -euo pipefail
 if [[ "${1:-}" == "status" && "${2:-}" == "--json" ]]; then
   cat <<'JSON'
-{"BackendState":"Running","Self":{"Online":true,"DNSName":"pixel.tailnet.ts.net.","TailscaleIPs":["100.64.0.10"]}}
+{"BackendState":"Running","Self":{"Online":true,"DNSName":"example-host.","TailscaleIPs":["192.0.2.150"]}}
 JSON
   exit 0
 fi
@@ -175,7 +175,7 @@ test_ssh_transport_contract() {
 
   PIXEL_TRANSPORT="ssh"
   PIXEL_TRANSPORT_RESOLVED=""
-  PIXEL_SSH_HOST="100.64.0.10"
+  PIXEL_SSH_HOST="192.0.2.150"
   PIXEL_SSH_PORT="2222"
 
   pixel_transport_root_shell "echo ssh" >/dev/null
@@ -186,7 +186,7 @@ test_ssh_transport_contract() {
   pixel_transport_forward_stop 18080 >/dev/null
 
   assert_contains "${EXPECT_LOG}" "program=ssh args=-o LogLevel=ERROR"
-  assert_contains "${EXPECT_LOG}" "100.64.0.10"
+  assert_contains "${EXPECT_LOG}" "192.0.2.150"
   assert_contains "${EXPECT_LOG}" "program=scp args=-O -o LogLevel=ERROR"
   assert_contains "${EXPECT_LOG}" "artifact.apk"
   assert_contains "${EXPECT_LOG}" "install"
@@ -200,7 +200,7 @@ test_auto_transport_selection() {
   PIXEL_TRANSPORT="auto"
   PIXEL_TRANSPORT_RESOLVED=""
   ADB_SERIAL=""
-  PIXEL_SSH_HOST="100.64.0.10"
+  PIXEL_SSH_HOST="192.0.2.150"
 
   pixel_transport_host_ssh_ready() { return 0; }
   pixel_transport_resolve_adb() {
@@ -248,7 +248,7 @@ test_transport_resolution_cache() {
   PIXEL_TRANSPORT_DEVICE_CACHE_KEY=""
   PIXEL_TRANSPORT_DEVICE_CACHE_AT_SECONDS=-1
   ADB_SERIAL=""
-  PIXEL_SSH_HOST="100.64.0.10"
+  PIXEL_SSH_HOST="192.0.2.150"
 
   pixel_transport_host_ssh_ready() {
     resolve_count=$((resolve_count + 1))
@@ -288,7 +288,7 @@ management_reason=ok
 vpn_enabled=1
 vpn_health=1
 tailscaled_sock=1
-tailnet_ipv4=100.64.0.10
+tailnet_ipv4=192.0.2.150
 guard_chain_ipv4=1
 guard_chain_ipv6=1
 pm_path=/system/bin/pm
@@ -301,7 +301,7 @@ management_reason=ssh_listener_missing
 vpn_enabled=1
 vpn_health=1
 tailscaled_sock=1
-tailnet_ipv4=100.64.0.10
+tailnet_ipv4=192.0.2.150
 guard_chain_ipv4=1
 guard_chain_ipv6=1
 pm_path=/system/bin/pm
@@ -347,7 +347,7 @@ test_tailscale_bin_resolution() {
 
 test_key_auth_without_password() (
   unset PIXEL_DEVICE_SSH_PASSWORD
-  PIXEL_SSH_HOST="100.64.0.10"
+  PIXEL_SSH_HOST="192.0.2.150"
   pixel_transport_require_ssh_client
   local -a args=()
   pixel_transport_build_ssh_args args

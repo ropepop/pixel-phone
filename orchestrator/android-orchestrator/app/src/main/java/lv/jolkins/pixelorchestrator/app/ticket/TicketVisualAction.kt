@@ -12,6 +12,9 @@ internal enum class TicketVisualActionTarget(val wireName: String, val activates
   REDETECT_LATEST("redetect_latest"),
   REFRESH_CURRENT_TICKET("refresh_current_ticket");
 
+  val executable: Boolean
+    get() = this != SHOW_RECENT_ACTIVATED && this != RETURN_TO_LATEST_UNACTIVATED
+
   companion object {
     fun fromWireName(value: String): TicketVisualActionTarget? = decision("target", "value" to value.nativeJson())
   }
@@ -89,8 +92,7 @@ internal data class TicketActionFinalizationEnvelope(
 
 @Serializable
 internal data class TicketVisualSwitchAnchors(
-  val recentActivatedAnchor: String = "",
-  val latestUnactivatedAnchor: String = ""
+  val recentActivatedAnchor: String = ""
 )
 
 @Serializable
@@ -269,12 +271,8 @@ internal data class TicketVisualActionObservation(
     decision("time_bounds", "observation" to nativeJson(), "target" to target.nativeJson())
   fun singleUseTicketsNavigationBoundsFor(target: TicketVisualActionTarget): TicketVisualProbeBounds? =
     decision("single_bounds", "observation" to nativeJson(), "target" to target.nativeJson())
-  fun cardFor(target: TicketVisualActionTarget, anchors: TicketVisualSwitchAnchors): TicketVisualCardAnchor? =
-    decision("card", "observation" to nativeJson(), "target" to target.nativeJson(), "anchors" to anchors.nativeJson())
   fun latestRegistrationCard(): TicketVisualCardAnchor? = decision("latest_card", "observation" to nativeJson())
   fun uniqueActivatedDetailCard(): TicketVisualCardAnchor? = decision("activated_card", "observation" to nativeJson())
-  fun activatedCardForRecentDetail(anchors: TicketVisualSwitchAnchors): TicketVisualCardAnchor? =
-    decision("recent_card", "observation" to nativeJson(), "anchors" to anchors.nativeJson())
 }
 
 internal const val TICKET_ACTION_LIST_TO_SINGLE_USE = "ticket_list_to_single_use"
@@ -323,9 +321,6 @@ internal data class TicketRegistrationProofGateResult(val proof: TicketRegistrat
 internal fun ticketRegistrationProofRevisionForRegisterCurrent(proofRevision: String, expectedRevision: String): String? =
   decision("proof_revision", "proof" to proofRevision.nativeJson(), "expected" to expectedRevision.nativeJson())
 
-internal fun ticketVisualProvenTicketAnchor(observation: TicketVisualActionObservation, exactRegistrationProof: TicketRegistrationProof?): String =
-  decision("proven_anchor", "observation" to observation.nativeJson(), "proof" to exactRegistrationProof.nativeJson())
-
 internal fun ticketRegistrationProofForCurrentVisualAction(proof: TicketRegistrationProof?, request: TicketVisualActionRequest,
   observation: TicketVisualActionObservation): TicketRegistrationProofGateResult = decision("proof_gate", "proof" to proof.nativeJson(),
     "request" to request.nativeJson(), "observation" to observation.nativeJson())
@@ -335,10 +330,6 @@ internal fun ticketVisualObservationAfterCardSelection(observation: TicketVisual
 
 internal fun ticketVisualActivationObservationAfterCompletedGesture(observation: TicketVisualActionObservation?, provenAnchor: String): TicketVisualActionObservation? =
   decision("after_activation", "observation" to observation.nativeJson(), "anchor" to provenAnchor.nativeJson())
-
-internal fun ticketVisualObservationAfterRecentActivatedSelection(observation: TicketVisualActionObservation, selectedCardAnchor: String,
-  recentActivatedAnchor: String): TicketVisualActionObservation = decision("after_recent", "observation" to observation.nativeJson(),
-    "anchor" to selectedCardAnchor.nativeJson(), "recent" to recentActivatedAnchor.nativeJson())
 
 internal fun ticketVisualTerminalIntendedAnchor(prior: TicketVisualActionJournalState, observation: TicketVisualActionObservation?): String =
   decision("intended_anchor", "journal" to prior.nativeJson(), "observation" to observation.nativeJson())

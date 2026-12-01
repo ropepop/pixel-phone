@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ops.local/schemas/rs-vivi-incident-trace.v1.schema.json",
+  "$id": "https://example-host/schemas/rs-vivi-incident-trace.v1.schema.json",
   "title": "RS/ViVi User Incident Trace v1",
   "description": "Cross-component incident trace for Telegram RS QR jobs and ticket.jolkins/ViVi recovery. This schema is intentionally user-impact centric and secret-free.",
   "type": "object",

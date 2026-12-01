@@ -233,11 +233,11 @@ EOF
 }
 
 write_authorized_keys() {
-  mkdir -p "${ssh_root}/home/root/.ssh"
+  mkdir -p "${ssh_root}/path/to/local/.ssh"
   if [[ -n "${1}" ]]; then
-    printf '%s\n' "${1}" > "${ssh_root}/home/root/.ssh/authorized_keys"
+    printf '%s\n' "${1}" > "${ssh_root}/path/to/local/.ssh/authorized_keys"
   else
-    : > "${ssh_root}/home/root/.ssh/authorized_keys"
+    : > "${ssh_root}/path/to/local/.ssh/authorized_keys"
   fi
 }
 
@@ -250,7 +250,7 @@ write_runtime_authorized_keys() {
   fi
 }
 
-mkdir -p "${fake_bin_dir}" "${stack_bin_dir}" "${ssh_root}/conf" "${ssh_root}/etc" "${ssh_root}/home/root/.ssh" "${ssh_legacy_root}/etc" "$(dirname "${password_hash_source_file}")" "$(dirname "${runtime_authorized_keys_file}")" "$(dirname "${settings_global_file}")" "$(dirname "${wireless_debug_tls_port_file}")" "$(dirname "${ddns_last_ipv4_file}")"
+mkdir -p "${fake_bin_dir}" "${stack_bin_dir}" "${ssh_root}/conf" "${ssh_root}/etc" "${ssh_root}/path/to/local/.ssh" "${ssh_legacy_root}/etc" "$(dirname "${password_hash_source_file}")" "$(dirname "${runtime_authorized_keys_file}")" "$(dirname "${settings_global_file}")" "$(dirname "${wireless_debug_tls_port_file}")" "$(dirname "${ddns_last_ipv4_file}")"
 
 cat > "${stack_bin_dir}/pixel-vpn-health.sh" <<'EOF'
 #!/usr/bin/env bash
@@ -362,10 +362,10 @@ write_settings_global 1 1
 write_getprop_values 1 43463
 write_wireless_debug_tls_port 43463
 write_ddns_last_ipv4 '62.205.193.194'
-write_ip_route_output '1.1.1.1 dev wlan0 src 192.168.1.50 uid 0'
-write_ip_addr_output $'wlan0=192.168.1.50\nrmnet_data0='
+write_ip_route_output '1.1.1.1 dev wlan0 src 192.0.2.26 uid 0'
+write_ip_addr_output $'wlan0=192.0.2.26\nrmnet_data0='
 write_curl_output '{"ip":"62.205.193.194"}'
-write_vpn_report 1 '100.64.0.10'
+write_vpn_report 1 '192.0.2.150'
 write_ss_output $'LISTEN 0 128 0.0.0.0:2222 0.0.0.0:* users:(("dropbear",pid=2048,fd=7))\nLISTEN 0 50 *:43463 *:* users:(("adbd",pid=1061,fd=13))'
 CONTRACT_UID=0
 }
@@ -397,7 +397,7 @@ missing_tailnet_output="${RUN_CONTRACT_OUTPUT}"
 assert_value "${missing_tailnet_output}" "management_healthy" "0"
 assert_value "${missing_tailnet_output}" "management_reason" "tailnet_ip_missing"
 
-write_vpn_report 1 '100.64.0.10'
+write_vpn_report 1 '192.0.2.150'
 write_ss_output ''
 run_contract
 missing_listener_rc="${RUN_CONTRACT_RC}"
@@ -551,7 +551,7 @@ assert_value "${RUN_CONTRACT_OUTPUT}" management_reason vpn_unhealthy
 write_vpn_report 1 ''
 run_contract
 assert_value "${RUN_CONTRACT_OUTPUT}" management_reason tailnet_ip_missing
-write_vpn_report 1 '100.64.0.10'
+write_vpn_report 1 '192.0.2.150'
 write_vpn_config 1 1
 write_getprop_values 0 0
 write_settings_global 0 0
@@ -636,7 +636,7 @@ assert_value "${RUN_CONTRACT_OUTPUT}" ssh_key_runtime_mismatch 1
 
 # A VPN adapter's shell read protocol retains CR and ignores an unterminated last row.
 healthy_fixture
-printf 'vpn_enabled=1\r\ntailnet_ipv4=100.64.0.10\n' > "${vpn_report_file}"
+printf 'vpn_enabled=1\r\ntailnet_ipv4=192.0.2.150\n' > "${vpn_report_file}"
 run_contract
 assert_value "${RUN_CONTRACT_OUTPUT}" management_reason disabled
 printf 'vpn_enabled=0\nvpn_enabled=1' > "${vpn_report_file}"
@@ -650,7 +650,7 @@ CONTRACT_SILENT=1 run_contract
 healthy_fixture
 for iface in rmnet_data0 tailscale0 eth0 ''; do
   write_ip_route_output "1.1.1.1 ${iface:+dev ${iface}}"
-  write_ip_addr_output $'wlan0=192.168.1.50\nrmnet_data0=10.0.0.2'
+  write_ip_addr_output $'wlan0=192.0.2.26\nrmnet_data0=192.0.2.64'
   run_contract
   case "${iface}" in
     rmnet_data0) expected_transport=cellular ;;
@@ -660,7 +660,7 @@ for iface in rmnet_data0 tailscale0 eth0 ''; do
   esac
   assert_value "${RUN_CONTRACT_OUTPUT}" active_transport "${expected_transport}"
   assert_value "${RUN_CONTRACT_OUTPUT}" mobile_iface rmnet_data0
-  assert_value "${RUN_CONTRACT_OUTPUT}" mobile_ipv4 10.0.0.2
+  assert_value "${RUN_CONTRACT_OUTPUT}" mobile_ipv4 192.0.2.64
 done
 
 # Local probes use the cache and never invoke network transports; explicit deep probes do.

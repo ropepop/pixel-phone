@@ -4,14 +4,14 @@
   "paused_reason": "",
   "repair_mode": "disabled",
   "public": {
-    "page_url": "https://ticket.jolkins.id.lv/admin",
-    "livez_url": "https://ticket.jolkins.id.lv/api/v1/livez",
-    "protected_health_url": "https://ticket.jolkins.id.lv/api/v1/health",
+    "page_url": "https://service.example.invalid/admin",
+    "livez_url": "https://service.example.invalid/api/v1/livez",
+    "protected_health_url": "https://service.example.invalid/api/v1/health",
     "timeout_seconds": 10
   },
   "ssh": {
     "binary": "ssh",
-    "host": "kitty-gration",
+    "host": "service.example.invalid",
     "user": "ropepop",
     "connect_timeout_seconds": 8,
     "command_timeout_seconds": 12
@@ -37,7 +37,7 @@
   },
   "pixel": {
     "adb_binary": "adb",
-    "serial": "100.76.50.43:5555",
+    "serial": "192.0.2.120:5555",
     "timeout_seconds": 10,
     "curl_path": "/data/local/pixel-stack/bin/curl",
     "health_url": "http://127.0.0.1:9388/api/v1/health"

@@ -5,7 +5,7 @@
 - Runtime owner in orchestrator: `train_bot`
 - Release root: `/data/local/pixel-stack/apps/train-bot/releases`
 - Active release pointer: `/data/local/pixel-stack/apps/train-bot/current`
-- Production web host: `https://train-bot.jolkins.id.lv`
+- Production web host: `https://service.example.invalid`
 - Tunnel credentials source: `/data/local/pixel-stack/conf/apps/train-bot-cloudflared.json`
 - Tunnel runtime state: `/data/local/pixel-stack/apps/train-bot/run/train-bot-cloudflared.pid`, `/data/local/pixel-stack/apps/train-bot/logs/train-bot-cloudflared.log`, `/data/local/pixel-stack/apps/train-bot/state/train-web-tunnel/train-bot-cloudflared.yml`
 

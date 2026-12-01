@@ -10,7 +10,7 @@ page-warm hold is demand-gated; active viewers still require fresh live pictures
 The phone's corresponding `demand_idle` watchdog state is recognized without granting
 any picture-freshness exemption to active viewers.
 
-`tools/observability/ticket_health_monitor.py` is the existing caller path for the repository-owned, read-only Ticket health contract. Its minimal launcher replaces itself with the built native monitor in the existing `pixel-health` package. Rust owns collection, interpretation and report writing. It checks the public protection boundary, kitty-gration containers and local endpoints, bounded host memory/disk/Docker usage, narrow public Spacetime state, Pixel-local health, Pixel battery/thermal/RAM/disk usage, rooted capture readiness, stream freshness, and portrait lock. The legacy `hardwareH264` field name does not establish the deployed codec.
+`tools/observability/ticket_health_monitor.py` is the existing caller path for the repository-owned, read-only Ticket health contract. Its minimal launcher replaces itself with the built native monitor in the existing `pixel-health` package. Rust owns collection, interpretation and report writing. It checks the public protection boundary, service.example.invalid containers and local endpoints, bounded host memory/disk/Docker usage, narrow public Spacetime state, Pixel-local health, Pixel battery/thermal/RAM/disk usage, rooted capture readiness, stream freshness, and portrait lock. The legacy `hardwareH264` field name does not establish the deployed codec.
 
 The classifier distinguishes `healthy_live`, `healthy_warm`, and `healthy_idle`. Active browser viewing requires live transport, capture and ticket state plus pictures within the three-second product boundary. Intentional page warmth requires zero browser video clients, retained stream demand, a fresh relay report with a bounded non-expired `pageOpenWarm` count/expiry, connected phone transport and healthy capture readiness. It does not require continuing browser frame delivery and grants no fresh-picture or action proof. Missing/expired warmth, stale relay reports, disconnected transport, stopped capture and failed recovery remain failures. Active viewers never borrow the warm-state freshness exemption. Settled idle requires stopped capture and settled phone/ticket state; an older unchanged idle report alone is not a fault.
 
@@ -100,8 +100,8 @@ python3 -B -m unittest discover -s tools/observability/tests \
   -p 'test_ticket_health_monitor_rust.py'
 ```
 
-The [initial candidate verification](../../ops/reports/2026-09-29-ticket-health-monitor-rust-candidate.md)
-and [canonical launcher verification](../../ops/reports/2026-09-29-ticket-health-monitor-native-launcher.md)
+The initial candidate verification
+and canonical launcher verification
 record the local comparisons and separate actual-invocation acceptance requirements.
 
 Roll out the Ticket relay's warm-report projection before relying on `healthy_warm`. An older relay missing that projection is explicitly uncovered when there is demand but no browser video client; the monitor must not infer warmth from the absence of clients.

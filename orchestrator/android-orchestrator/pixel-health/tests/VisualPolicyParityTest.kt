@@ -32,7 +32,10 @@ class VisualPolicyParityTest {
   var comparisons=0
   for(t in TicketVisualActionTarget.entries) for(v in TicketVisualActionView.entries) for(ok in listOf(false,true))
    for(semantic in listOf(false,true)) for(epoch in listOf(0L,1L)) for(reason in listOf("done","ticket_action_latest_not_detected")) {
-    val r=request(t);val lr:LegacyTicketVisualActionRequest=convert(r)
+    val idle=t==TicketVisualActionTarget.REFRESH_CURRENT_TICKET
+    val payload=json.parseToJsonElement("""{"version":3,"actionId":"action","target":"${t.wireName}","attemptId":"${if(idle) "" else "action"}","expectedInteractionRevision":"${if(idle) "" else "pc-context"}","policyRevision":"policy","switchExpiresAt":"2099-01-01T00:00:00Z","flow":"idle_ticket_refresh","source":"ticket_remote_idle_refresh"}""").jsonObject
+    val r=requireNotNull(parseTicketVisualActionRequest(payload));val lr=requireNotNull(LegacyparseTicketVisualActionRequest(payload))
+    assertEquals(t !in listOf(TicketVisualActionTarget.SHOW_RECENT_ACTIVATED,TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED),r.target.executable)
     val j=TicketVisualActionJournalState(commandId="command",commandRevision="revision",actionId="action",target=t.wireName,phase="terminal",
       streamEpoch=epoch,frameSequence=epoch,terminalStatus=if(ok) "succeeded" else "failed",terminalView=v.wireName,terminalReason=reason,terminalOk=ok,
       completedAt="date",semanticProof=semantic,activationRevision="active",sliderLeftBasisPoints=if(semantic) -1 else 10,sliderTopBasisPoints=if(semantic) -1 else 20,
@@ -67,15 +70,14 @@ class VisualPolicyParityTest {
    val lo:LegacyTicketVisualActionObservation=convert(o);val lp:LegacyTicketVisualActionObservation=convert(prior)
    for(tolerance in listOf(Int.MIN_VALUE,-1,0,3,Int.MAX_VALUE)) {assertEquals(LegacyticketVisualObservationsAgree(lp,lo,tolerance),ticketVisualObservationsAgree(prior,o,tolerance));comparisons++}
    val allow=random.nextBoolean();compare(old.offer(lo,allow),next.offer(o,allow));comparisons++
-   for(t in TicketVisualActionTarget.entries) {
-    val lt:LegacyTicketVisualActionTarget=convert(t);val anchors=TicketVisualSwitchAnchors("card","card");val la:LegacyTicketVisualSwitchAnchors=convert(anchors)
-    compare(lo.timeTicketsNavigationBoundsFor(lt),o.timeTicketsNavigationBoundsFor(t));compare(lo.singleUseTicketsNavigationBoundsFor(lt),o.singleUseTicketsNavigationBoundsFor(t));compare(lo.cardFor(lt,la),o.cardFor(t,anchors));
-    compare(LegacyticketVisualResultView(lt,convert(state)),ticketVisualResultView(t,state));comparisons+=4
+   for(t in TicketVisualActionTarget.entries.filterNot { it in listOf(TicketVisualActionTarget.SHOW_RECENT_ACTIVATED,TicketVisualActionTarget.RETURN_TO_LATEST_UNACTIVATED) }) {
+    val lt:LegacyTicketVisualActionTarget=convert(t)
+    compare(lo.timeTicketsNavigationBoundsFor(lt),o.timeTicketsNavigationBoundsFor(t));compare(lo.singleUseTicketsNavigationBoundsFor(lt),o.singleUseTicketsNavigationBoundsFor(t))
+    compare(LegacyticketVisualResultView(lt,convert(state)),ticketVisualResultView(t,state));comparisons+=3
    }
    compare(lo.latestRegistrationCard(),o.latestRegistrationCard());compare(lo.uniqueActivatedDetailCard(),o.uniqueActivatedDetailCard());
-   compare(lo.activatedCardForRecentDetail(LegacyTicketVisualSwitchAnchors("d_detail","")),o.activatedCardForRecentDetail(TicketVisualSwitchAnchors("d_detail","")))
    compare(LegacyticketVisualRedetectListTabTarget(lo,false)?.first,ticketVisualRedetectListTabTarget(o,false)?.first)
-   assertEquals(LegacyticketVisualRedetectListTabTarget(lo,false)?.second,ticketVisualRedetectListTabTarget(o,false)?.second);comparisons+=5
+   assertEquals(LegacyticketVisualRedetectListTabTarget(lo,false)?.second,ticketVisualRedetectListTabTarget(o,false)?.second);comparisons+=4
    for(now in listOf(-1L,0L,999L,1000L,1001L,4000L,Long.MIN_VALUE,Long.MAX_VALUE)) {
     assertEquals(LegacyticketVisualObservationIsFreshForDispatch(lo,now,3000),ticketVisualObservationIsFreshForDispatch(o,now,3000));comparisons++
    }
@@ -83,7 +85,7 @@ class VisualPolicyParityTest {
    compare(LegacyticketRegistrationProofForCurrentVisualAction(proof,convert(r),lo),ticketRegistrationProofForCurrentVisualAction(proof,r,o));comparisons++
    compare(LegacyticketVisualObservationAfterCardSelection(lo,"card"),ticketVisualObservationAfterCardSelection(o,"card"))
    compare(LegacyticketVisualActivationObservationAfterCompletedGesture(lo,"card"),ticketVisualActivationObservationAfterCompletedGesture(o,"card"))
-   compare(LegacyticketVisualObservationAfterRecentActivatedSelection(lo,"card","d_a"),ticketVisualObservationAfterRecentActivatedSelection(o,"card","d_a"));comparisons+=3
+   comparisons+=2
    prior=o
   }
   println("VISUAL_ACTION_OBSERVATION_PARITY_OK comparisons=$comparisons")

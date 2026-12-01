@@ -503,7 +503,7 @@ class SupervisorEngineTest {
   fun entersConvergenceModeAndRestartsVpnImmediatelyWhenTailnetDisappears() = runBlocking {
     val store = InMemoryStackStore()
     store.state = StackStateV1(
-      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
+      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
       lastObservedPublicIpv4 = "62.205.193.194"
     )
     val dns = CountingController("dns")
@@ -532,7 +532,7 @@ class SupervisorEngineTest {
             idU = "0",
             listeners = "LISTEN 0 128 0.0.0.0:53\nLISTEN 0 128 0.0.0.0:2222\n",
             ddnsEpoch = nowEpoch.toString(),
-            ddnsLastIpv4 = "10.0.0.5",
+            ddnsLastIpv4 = "192.0.2.101",
             trainBotPid = "1234",
             trainBotHeartbeat = nowEpoch.toString(),
             siteNotifierPid = "2234",
@@ -544,10 +544,10 @@ class SupervisorEngineTest {
             managementWifiConnected = "0",
             managementWifiIpv4 = "",
             managementMobileIface = "rmnet_data0",
-            managementMobileIpv4 = "10.10.0.2",
+            managementMobileIpv4 = "192.0.2.70",
             managementActiveTransport = "cellular",
-            managementPublicIpv4Candidate = "10.0.0.5",
-            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=10.10.0.2;adbd_ports=43463;public_ipv4=10.0.0.5"
+            managementPublicIpv4Candidate = "192.0.2.101",
+            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=192.0.2.70;adbd_ports=43463;public_ipv4=192.0.2.101"
           ),
           stderr = ""
         )
@@ -585,7 +585,7 @@ class SupervisorEngineTest {
   fun autoSyncsDdnsImmediatelyWhenObservedPublicIpChanges() = runBlocking {
     val store = InMemoryStackStore()
     store.state = StackStateV1(
-      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
+      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
       lastObservedPublicIpv4 = "62.205.193.194"
     )
     val dns = CountingController("dns")
@@ -619,10 +619,10 @@ class SupervisorEngineTest {
             managementWifiConnected = "0",
             managementWifiIpv4 = "",
             managementMobileIface = "rmnet_data0",
-            managementMobileIpv4 = "10.10.0.2",
+            managementMobileIpv4 = "192.0.2.70",
             managementActiveTransport = "cellular",
-            managementPublicIpv4Candidate = "10.0.0.5",
-            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=10.10.0.2;adbd_ports=43463;public_ipv4=10.0.0.5"
+            managementPublicIpv4Candidate = "192.0.2.101",
+            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=192.0.2.70;adbd_ports=43463;public_ipv4=192.0.2.101"
           ),
           stderr = ""
         )
@@ -646,7 +646,7 @@ class SupervisorEngineTest {
     try {
       engine.startAll()
       assertTrue(waitFor(timeoutMs = 2_000) { ddns.startCalls >= 2 }, "ddns should sync immediately when the observed public IP changes")
-      assertEquals("10.0.0.5", store.state.lastObservedPublicIpv4)
+      assertEquals("192.0.2.101", store.state.lastObservedPublicIpv4)
       assertTrue(store.state.operationLog.any { it.component == "ddns" && it.action == "auto_sync" && it.details.contains("reason=public_ip_changed") })
     } finally {
       engine.stopAll()
@@ -657,7 +657,7 @@ class SupervisorEngineTest {
   fun keepsRetryingDdnsDuringConvergenceWhileDirectPublicPathIsTransitioning() = runBlocking {
     val store = InMemoryStackStore()
     store.state = StackStateV1(
-      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
+      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
       lastObservedPublicIpv4 = "62.205.193.194"
     )
     val dns = CountingController("dns")
@@ -689,10 +689,10 @@ class SupervisorEngineTest {
             managementWifiConnected = "0",
             managementWifiIpv4 = "",
             managementMobileIface = "rmnet_data0",
-            managementMobileIpv4 = "10.10.0.2",
+            managementMobileIpv4 = "192.0.2.70",
             managementActiveTransport = "cellular",
-            managementPublicIpv4Candidate = "10.0.0.5",
-            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=10.10.0.2;adbd_ports=43463;public_ipv4=10.0.0.5"
+            managementPublicIpv4Candidate = "192.0.2.101",
+            managementNetworkFingerprint = "transport=cellular;wifi_enabled=1;wifi_connected=0;wifi_ipv4=none;mobile_iface=rmnet_data0;mobile_ipv4=192.0.2.70;adbd_ports=43463;public_ipv4=192.0.2.101"
           ),
           stderr = ""
         )
@@ -718,7 +718,7 @@ class SupervisorEngineTest {
       assertTrue(waitFor(timeoutMs = 3_500) { ddns.startCalls >= 3 }, "ddns should keep retrying while the direct public path is still transitioning during convergence")
       assertEquals(ServiceStatus.DEGRADED, store.state.services["remote"]?.status)
       assertEquals(0L, store.state.lastDirectPublicFailureEpochSeconds)
-      assertEquals("10.0.0.5", store.state.lastObservedPublicIpv4)
+      assertEquals("192.0.2.101", store.state.lastObservedPublicIpv4)
       assertTrue(store.state.operationLog.any { it.component == "remote" && it.action == "direct_public_transition" })
     } finally {
       engine.stopAll()
@@ -729,7 +729,7 @@ class SupervisorEngineTest {
   fun keepsSteadyStateBehaviorWhenNetworkFingerprintDoesNotChange() = runBlocking {
     val store = InMemoryStackStore()
     store.state = StackStateV1(
-      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
+      lastNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194",
       lastObservedPublicIpv4 = "62.205.193.194"
     )
     val dns = CountingController("dns")
@@ -759,7 +759,7 @@ class SupervisorEngineTest {
             siteNotifierHeartbeat = nowEpoch.toString(),
             vpnHealth = "1",
             managementPublicIpv4Candidate = "62.205.193.194",
-            managementNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194"
+            managementNetworkFingerprint = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=62.205.193.194"
           ),
           stderr = ""
         )
@@ -1396,7 +1396,7 @@ class SupervisorEngineTest {
             trainBotTunnelEnabled = "1",
             trainBotTunnelSupervisorPid = "4444",
             trainBotTunnelPid = "5555",
-            trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+            trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
             trainBotPublicRootCode = "530",
             trainBotPublicAppCode = "530",
             trainBotTunnelProbeAvailable = "1",
@@ -1457,7 +1457,7 @@ class SupervisorEngineTest {
       trainBotTunnelEnabled = "1",
       trainBotTunnelSupervisorPid = "4444",
       trainBotTunnelPid = "5555",
-      trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+      trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
       trainBotPublicRootCode = "530",
       trainBotPublicAppCode = "530",
       trainBotTunnelProbeAvailable = "1",
@@ -1503,7 +1503,7 @@ class SupervisorEngineTest {
         trainBotTunnelEnabled = "1",
         trainBotTunnelSupervisorPid = "4444",
         trainBotTunnelPid = "5555",
-        trainBotTunnelPublicBaseUrl = "https://train-bot.jolkins.id.lv",
+        trainBotTunnelPublicBaseUrl = "https://service.example.invalid",
         trainBotPublicRootCode = "200",
         trainBotPublicAppCode = "200",
         trainBotTunnelProbeAvailable = "1",
@@ -1549,7 +1549,7 @@ class SupervisorEngineTest {
             satiksmeBotTunnelEnabled = "1",
             satiksmeBotTunnelSupervisorPid = "4444",
             satiksmeBotTunnelPid = "5555",
-            satiksmeBotTunnelPublicBaseUrl = "https://satiksme-bot.jolkins.id.lv",
+            satiksmeBotTunnelPublicBaseUrl = "https://service.example.invalid",
             satiksmeBotPublicRootCode = "530",
             satiksmeBotPublicAppCode = "530",
             satiksmeBotTunnelProbeAvailable = "1",
@@ -1667,7 +1667,7 @@ class SupervisorEngineTest {
     idU: String,
     listeners: String,
     ddnsEpoch: String,
-    ddnsLastIpv4: String = "100.64.0.10",
+    ddnsLastIpv4: String = "192.0.2.150",
     trainBotPid: String,
     trainBotTunnelEnabled: String = "0",
     trainBotTunnelSupervisorPid: String = "",
@@ -1701,7 +1701,7 @@ class SupervisorEngineTest {
     vpnEnabledEffective: String = "1",
     vpnTailscaledLive: String = "1",
     vpnTailscaledSock: String = "1",
-    vpnTailnetIpv4: String = "100.64.0.10",
+    vpnTailnetIpv4: String = "192.0.2.150",
     vpnGuardChainIpv4: String = "1",
     vpnGuardChainIpv6: String = "1",
     managementEnabled: String = vpnEnabledEffective,
@@ -1730,16 +1730,16 @@ class SupervisorEngineTest {
     managementWirelessDebugReason: String = "ok",
     managementWifiEnabled: String = "1",
     managementWifiConnected: String = "1",
-    managementWifiIpv4: String = "192.168.1.44",
+    managementWifiIpv4: String = "192.0.2.247",
     managementMobileIface: String = "",
     managementMobileIpv4: String = "",
     managementActiveTransport: String = "wifi",
     managementPublicIpv4Candidate: String = ddnsLastIpv4,
-    managementNetworkFingerprint: String = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.168.1.44;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=${ddnsLastIpv4}",
+    managementNetworkFingerprint: String = "transport=wifi;wifi_enabled=1;wifi_connected=1;wifi_ipv4=192.0.2.247;mobile_iface=none;mobile_ipv4=none;adbd_ports=43463;public_ipv4=${ddnsLastIpv4}",
     remoteDohTokenizedCode: String = "404",
     remoteDohBareCode: String = "200",
     remoteIdentityInjectCode: String = "000",
-    remotePublicBaseUrl: String = "https://dns.jolkins.id.lv",
+    remotePublicBaseUrl: String = "https://service.example.invalid",
     remotePublicRootCode: String = "200",
     remotePublicProbeAvailable: String = "1",
     remotePublicDohTokenizedCode: String = "404",

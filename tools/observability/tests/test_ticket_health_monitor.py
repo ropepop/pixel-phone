@@ -113,7 +113,7 @@ def collect_pixel_with_health(health: dict) -> dict:
 
   return monitor.collect_pixel({
     "adb_binary": "adb",
-    "serial": "100.76.50.43:5555",
+    "serial": "192.0.2.120:5555",
     "timeout_seconds": 10,
     "curl_path": "/data/local/pixel-stack/bin/curl",
     "health_url": "http://127.0.0.1:9388/api/v1/health",
@@ -480,7 +480,7 @@ class TicketHealthMonitorTest(unittest.TestCase):
       raise AssertionError(f"unexpected adb command: {tail}")
 
     collected = monitor.collect_pixel({
-      "adb_binary": "adb", "serial": "100.76.50.43:5555", "timeout_seconds": 10,
+      "adb_binary": "adb", "serial": "192.0.2.120:5555", "timeout_seconds": 10,
       "curl_path": "/data/local/pixel-stack/bin/curl", "health_url": "http://127.0.0.1:9388/api/v1/health",
     }, runner)
 
@@ -988,7 +988,7 @@ class TicketHealthMonitorTest(unittest.TestCase):
       raise AssertionError(f"unexpected command: {command}")
 
     result = monitor.collect_host(
-      {"binary": "ssh", "host": "kitty-gration", "user": "ropepop"},
+      {"binary": "ssh", "host": "service.example.invalid", "user": "ropepop"},
       [{"name": container_name, "health_required": True}],
       [{"name": "ticket_remote_livez", "container": container_name, "url": "http://127.0.0.1:9338/api/v1/livez"}],
       runner,
@@ -1031,7 +1031,7 @@ class TicketHealthMonitorTest(unittest.TestCase):
       raise AssertionError(f"unexpected command: {command}")
 
     host = monitor.collect_host(
-      {"binary": "ssh", "host": "kitty-gration", "user": "ropepop"},
+      {"binary": "ssh", "host": "service.example.invalid", "user": "ropepop"},
       [{"name": container_name, "health_required": False}],
       [{"name": "ticket_remote_livez", "container": container_name, "url": "http://127.0.0.1:9338/api/v1/livez"}],
       host_runner,
@@ -1047,7 +1047,7 @@ class TicketHealthMonitorTest(unittest.TestCase):
       raise AssertionError("Pixel collection must stop after an unapproved ADB state")
 
     pixel = monitor.collect_pixel({
-      "adb_binary": "adb", "serial": "100.76.50.43:5555", "timeout_seconds": 10,
+      "adb_binary": "adb", "serial": "192.0.2.120:5555", "timeout_seconds": 10,
       "curl_path": "/data/local/pixel-stack/bin/curl", "health_url": "http://127.0.0.1:9388/api/v1/health",
     }, pixel_runner)
     self.assertEqual("other", pixel["adb_state"])
@@ -1082,7 +1082,7 @@ class TicketHealthMonitorTest(unittest.TestCase):
 
     result = monitor.collect_pixel({
       "adb_binary": "adb",
-      "serial": "100.76.50.43:5555",
+      "serial": "192.0.2.120:5555",
       "timeout_seconds": 10,
       "curl_path": "/data/local/pixel-stack/bin/curl",
       "health_url": "http://127.0.0.1:9388/api/v1/health",

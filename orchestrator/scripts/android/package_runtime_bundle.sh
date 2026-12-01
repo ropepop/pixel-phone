@@ -515,7 +515,7 @@ PY
 
 bundle_stage="$(mktemp -d)"
 trap 'rm -rf "${bundle_stage}"' EXIT
-mkdir -p "${bundle_stage}/bin" "${bundle_stage}/conf" "${bundle_stage}/etc/dropbear" "${bundle_stage}/home/root/.ssh" "${bundle_stage}/logs" "${bundle_stage}/run"
+mkdir -p "${bundle_stage}/bin" "${bundle_stage}/conf" "${bundle_stage}/etc/dropbear" "${bundle_stage}/path/to/local/.ssh" "${bundle_stage}/logs" "${bundle_stage}/run"
 
 install -m 0755 "${DROPBEAR_ARTIFACT_DIR}/dropbearmulti" "${bundle_stage}/bin/dropbearmulti"
 ln -sf "dropbearmulti" "${bundle_stage}/bin/dropbear"

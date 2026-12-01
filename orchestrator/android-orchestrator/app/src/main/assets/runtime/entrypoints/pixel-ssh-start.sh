@@ -18,7 +18,7 @@ TPL_LAUNCH="${TPL_DIR}/pixel-ssh-launch.sh"
 TPL_LOOP="${TPL_DIR}/pixel-ssh-service-loop.sh"
 DROPBEAR_BIN="${BASE}/bin/dropbear"
 
-mkdir -p "${BIN_DIR}" "${RUN_DIR}" "${LOG_DIR}" "${BASE}/conf" "${BASE}/etc/dropbear" "${BASE}/home/root/.ssh"
+mkdir -p "${BIN_DIR}" "${RUN_DIR}" "${LOG_DIR}" "${BASE}/conf" "${BASE}/etc/dropbear" "${BASE}/path/to/local/.ssh"
 
 if [ -r "${CONF_FILE}" ]; then
   # shellcheck disable=SC1090

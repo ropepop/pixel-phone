@@ -35,8 +35,8 @@ else
   }
 fi
 
-HOST="${SERVICE_REPORT_HOST:-dns.jolkins.id.lv}"
-FQDN="${SERVICE_REPORT_FQDN:-dns.jolkins.id.lv}"
+HOST="${SERVICE_REPORT_HOST:service.example.invalid}"
+FQDN="${SERVICE_REPORT_FQDN:service.example.invalid}"
 HTTPS_PORT="${SERVICE_REPORT_HTTPS_PORT:-443}"
 DOT_PORT="${SERVICE_REPORT_DOT_PORT:-853}"
 SSH_PORT="${SERVICE_REPORT_SSH_PORT:-2222}"
@@ -92,7 +92,7 @@ Options:
   --benchmark-requests N   Run N requests against primary DoH URL and report latency percentiles
   --expect-lan-client-ip IP
                            Expected LAN client IP to appear in AdGuard query log
-  --lan-gateway-ip IP      Gateway/router IP used for querylog share checks (default: derived from --host, fallback 192.168.31.1)
+  --lan-gateway-ip IP      Gateway/router IP used for querylog share checks (default: derived from --host, fallback 192.0.2.116)
   --expect-router-public-ip IP
                            Expected public router IP to appear for relayed DoH requests
   --expect-router-lan-ip IP
@@ -274,7 +274,7 @@ default_gateway_from_host() {
   if [[ "${ip}" =~ ^([0-9]{1,3})[.]([0-9]{1,3})[.]([0-9]{1,3})[.][0-9]{1,3}$ ]]; then
     printf '%s.%s.%s.1' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}"
   else
-    printf '192.168.31.1'
+    printf '192.0.2.116'
   fi
 }
 

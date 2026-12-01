@@ -234,7 +234,7 @@ class OrchestratorTelemetryClientTest {
       config.pixelEventEndpoint()
     )
     assertFails { client(buildId = "/data/local/pixel-stack") }
-    assertFails { client(buildId = "100.76.50.43") }
+    assertFails { client(buildId = "192.0.2.120") }
     assertFails {
       OrchestratorTelemetryDraft(
         eventType = OrchestratorTelemetryEventType.CLEANUP_RESULT,

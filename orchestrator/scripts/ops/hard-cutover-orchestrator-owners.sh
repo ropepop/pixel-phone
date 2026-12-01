@@ -110,9 +110,9 @@ backup_and_remove() {
 kill_legacy_owner_processes() {
   for pattern in \
     '/data/adb/service.d/40-telegram-train-bot.sh' \
-    '/data/data/com.termux/files/home/.termux/boot/start-gribu-notifier.sh' \
-    '/data/data/com.termux/files/home/.termux/boot/start-site-notifications.sh' \
-    '/data/data/com.termux/files/home/site-notifications/scripts/start_daemon.sh'
+    '/data/data/com.termux/files/path/to/local/boot/start-gribu-notifier.sh' \
+    '/data/data/com.termux/files/path/to/local/boot/start-site-notifications.sh' \
+    '/data/data/com.termux/files/path/to/local/scripts/start_daemon.sh'
   do
     pkill -f "${pattern}" >/dev/null 2>&1 || true
   done
@@ -121,8 +121,8 @@ kill_legacy_owner_processes() {
 snapshot_phase pre
 
 backup_and_remove "/data/adb/service.d/40-telegram-train-bot.sh" "40-telegram-train-bot.sh"
-backup_and_remove "/data/data/com.termux/files/home/.termux/boot/start-gribu-notifier.sh" "start-gribu-notifier.sh"
-backup_and_remove "/data/data/com.termux/files/home/.termux/boot/start-site-notifications.sh" "start-site-notifications.sh"
+backup_and_remove "/data/data/com.termux/files/path/to/local/boot/start-gribu-notifier.sh" "start-gribu-notifier.sh"
+backup_and_remove "/data/data/com.termux/files/path/to/local/boot/start-site-notifications.sh" "start-site-notifications.sh"
 
 ssh_boot_script="/data/adb/service.d/30-pixel-ssh.sh"
 ssh_boot_script_mode="absent"

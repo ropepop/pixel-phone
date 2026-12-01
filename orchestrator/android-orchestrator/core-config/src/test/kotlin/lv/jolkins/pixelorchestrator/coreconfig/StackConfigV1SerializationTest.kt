@@ -73,7 +73,7 @@ class StackConfigV1SerializationTest {
     assertEquals("/data/local/pixel-stack/apps/subscription-bot", decoded.subscriptionBot.runtimeRoot)
     assertEquals("/data/local/pixel-stack/conf/apps/subscription-bot.env", decoded.subscriptionBot.envFile)
     assertEquals("/data/local/pixel-stack/apps/subscription-bot/bin/subscription-bot.current", decoded.subscriptionBot.binaryPath)
-    assertEquals("https://farel-subscription-bot.jolkins.id.lv/pixel-stack/subscription", decoded.subscriptionBot.publicBaseUrl)
+    assertEquals("https://service.example.invalid/pixel-stack/subscription", decoded.subscriptionBot.publicBaseUrl)
     assertEquals("cloudflare_tunnel", decoded.subscriptionBot.ingressMode)
     assertEquals("subscription-bot", decoded.subscriptionBot.tunnelName)
     assertEquals("/data/local/pixel-stack/conf/apps/subscription-bot-cloudflared.json", decoded.subscriptionBot.tunnelCredentialsFile)

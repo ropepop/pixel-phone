@@ -136,7 +136,7 @@ class RustMonitorMigrationTest(unittest.TestCase):
   def test_existing_url_and_argument_syntax_remain_compatible(self):
     with tempfile.TemporaryDirectory() as directory:
       config_path = Path(directory) / "config.json"
-      for url in ("HTTPS://ticket.example/", "https://ticket.example:/", "https://ticket.example/a@b", "https://ticket.example/?", "https://ticket.example/#", "https://ticket.example:0/", "https://ticket.example:+443/", "https://user@ticket.example/", "https://ticket.example/?token=do-not-copy", "https://ticket.example/#fragment"):
+      for url in ("HTTPS://ticket.example/", "https://ticket.example:/", "https://ticket.example/a@b", "https://ticket.example/?", "https://ticket.example/#", "https://ticket.example:0/", "https://ticket.example:+443/", "https://operator@example.invalid/", "https://ticket.example/?token=do-not-copy", "https://ticket.example/#fragment"):
         config = json.loads(CONFIG.read_text())
         config["public"]["page_url"] = url
         config_path.write_text(json.dumps(config))

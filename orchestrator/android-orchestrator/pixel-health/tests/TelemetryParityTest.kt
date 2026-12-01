@@ -9,7 +9,7 @@ import org.junit.Test
 class TelemetryParityTest {
   @Test fun validationAndRetryArithmeticPreservePriorContract() {
     var comparisons = 0
-    for (build in listOf("", "release", "a.b.c.d", "0.1.2.255", "256.1.2.3", "000.1.2.3", "a".repeat(96), "a".repeat(97), "unsafe/name", "é", "0000000000000000000000001.2.3.4")) {
+    for (build in listOf("", "release", "a.b.c.d", "192.0.2.243", "256.1.2.3", "000.1.2.3", "a".repeat(96), "a".repeat(97), "unsafe/name", "é", "0000000000000000000000001.2.3.4")) {
       assertEquals(runCatching { LegacyOrchestratorTelemetryPayload.validateBuildId(build) }.exceptionOrNull()?.message,
         runCatching { OrchestratorTelemetryPayload.validateBuildId(build) }.exceptionOrNull()?.message); comparisons++
     }

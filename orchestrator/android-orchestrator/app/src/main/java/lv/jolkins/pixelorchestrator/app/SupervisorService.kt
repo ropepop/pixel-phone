@@ -981,7 +981,7 @@ class SupervisorService : Service() {
       }
       val ready = result.success && localServerReachable
       val detail = when {
-        ready -> "Local ticket server is ready; public ingress is owned by kitty-gration"
+        ready -> "Local ticket server is ready; public ingress is owned by service.example.invalid"
         !localServerReachable -> "Local ticket server is not reachable: ${result.message}"
         else -> result.message
       }
@@ -996,7 +996,7 @@ class SupervisorService : Service() {
       )
       Log.i(
         TAG,
-        "ticket_service_ensure reason=$reason enabled=${latest.enabled} state=${latest.runtimeState.wireName} local=$localServerReachable ingress=kitty-gration component=$componentStatus detail=$detail"
+        "ticket_service_ensure reason=$reason enabled=${latest.enabled} state=${latest.runtimeState.wireName} local=$localServerReachable ingress=service.example.invalid component=$componentStatus detail=$detail"
       )
       updateForegroundNotification(ticketServiceSnapshot = latest)
     }

@@ -667,7 +667,7 @@ class RuntimeInstaller(
         ${ShellEscaper.singleQuote("${StackPaths.SSH}/bin")} \
         ${ShellEscaper.singleQuote("${StackPaths.SSH}/conf")} \
         ${ShellEscaper.singleQuote("${StackPaths.SSH}/etc/dropbear")} \
-        ${ShellEscaper.singleQuote("${StackPaths.SSH}/home/root/.ssh")} \
+        ${ShellEscaper.singleQuote("${StackPaths.SSH}/path/to/local/.ssh")} \
         ${ShellEscaper.singleQuote("${StackPaths.SSH}/logs")} \
         ${ShellEscaper.singleQuote("${StackPaths.SSH}/run")}
       if [ -x ${ShellEscaper.singleQuote("${StackPaths.SSH}/bin/dropbearmulti")} ]; then
@@ -1159,9 +1159,9 @@ EOF_NOTIFIER_PYTHON
   private suspend fun installSshCredentialSources(config: StackConfigV1) {
     val sourceAuthorizedKeys = ShellEscaper.singleQuote(config.ssh.authorizedKeysSourceFile)
     val sourcePasswordHash = ShellEscaper.singleQuote(config.ssh.passwordHashSourceFile)
-    val targetAuthorizedKeys = ShellEscaper.singleQuote("${StackPaths.SSH}/home/root/.ssh/authorized_keys")
+    val targetAuthorizedKeys = ShellEscaper.singleQuote("${StackPaths.SSH}/path/to/local/.ssh/authorized_keys")
     val targetPasswd = ShellEscaper.singleQuote("${StackPaths.SSH}/etc/passwd")
-    val legacyTargetAuthorizedKeys = ShellEscaper.singleQuote("/data/adb/pixel-stack/ssh/home/root/.ssh/authorized_keys")
+    val legacyTargetAuthorizedKeys = ShellEscaper.singleQuote("/data/adb/pixel-stack/ssh/path/to/local/.ssh/authorized_keys")
     val legacyTargetPasswd = ShellEscaper.singleQuote("/data/adb/pixel-stack/ssh/etc/passwd")
     val sshAuthMode = when (config.ssh.authMode.trim().lowercase()) {
       "key_only", "password_only", "key_password" -> config.ssh.authMode.trim().lowercase()
@@ -1189,7 +1189,7 @@ EOF_NOTIFIER_PYTHON
         exit 14
       fi
 
-      mkdir -p ${ShellEscaper.singleQuote("${StackPaths.SSH}/home/root/.ssh")} ${ShellEscaper.singleQuote("${StackPaths.SSH}/etc")} '/data/adb/pixel-stack/ssh/home/root/.ssh' '/data/adb/pixel-stack/ssh/etc'
+      mkdir -p ${ShellEscaper.singleQuote("${StackPaths.SSH}/path/to/local/.ssh")} ${ShellEscaper.singleQuote("${StackPaths.SSH}/etc")} '/data/adb/pixel-stack/ssh/path/to/local/.ssh' '/data/adb/pixel-stack/ssh/etc'
       if [ "${'$'}ssh_key_required" = "1" ]; then
         cp "${'$'}src_auth" "${'$'}dst_auth"
         cp "${'$'}src_auth" "${'$'}legacy_dst_auth"
